@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "Alveero" },
   twitter: { card: "summary" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0e0c0b" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0b0b0b" };
 
 // Products menu, generated from data/products.json
 const MENU = CATEGORIES.map((c) => ({

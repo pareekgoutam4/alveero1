@@ -22,6 +22,17 @@ function Chevron() {
 }
 
 export default function Nav({ groups }: { groups: MenuGroup[] }) {
+  // balance the mega-menu: greedily put each category in the currently shortest of 3 columns (data-driven, keeps columns evenly filled)
+  const stacks = (() => {
+    const cols: { h: number; items: MenuGroup[] }[] = [0, 1, 2].map(() => ({ h: 0, items: [] }));
+    for (const g of groups) {
+      const c = cols.reduce((m, x) => (x.h < m.h ? x : m), cols[0]);
+      c.items.push(g);
+      c.h += 1.6 + Math.max(g.items.length, 1) + 0.6;
+    }
+    return cols.map((c) => c.items);
+  })();
+
   const pathname = usePathname();
   const [open, setOpen] = useState(false); // mobile menu
   const [dd, setDd] = useState(false); // Products dropdown (desktop) / accordion (mobile)
@@ -108,22 +119,26 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
                 <Link href="/products/" onClick={closeAll}>All products <span aria-hidden="true">→</span></Link>
               </div>
               <div className="dd-grid">
-                {groups.map((g) => (
-                  <div className="dd-col" key={g.slug}>
-                    <Link className="dd-h" href={`/collections/${g.slug}/`} onClick={closeAll}><span>{String(g.num).padStart(2, "0")}</span>{g.name}</Link>
-                    {g.items.length ? (
-                      <ul>
-                        {g.items.map((p) => (
-                          <li key={p.slug}>
-                            <Link href={`/products/${p.slug}/`} aria-current={cur(`/products/${p.slug}`)} onClick={closeAll}>
-                              <span>{p.name}</span>{p.code && <em>{p.code}</em>}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="dd-soon">Details to follow</p>
-                    )}
+                {stacks.map((col, ci) => (
+                  <div className="dd-stack" key={ci}>
+                    {col.map((g) => (
+                      <div className="dd-col" key={g.slug} style={{ order: g.num }}>
+                        <Link className="dd-h" href={`/collections/${g.slug}/`} onClick={closeAll}><span>{String(g.num).padStart(2, "0")}</span>{g.name}</Link>
+                        {g.items.length ? (
+                          <ul>
+                            {g.items.map((p) => (
+                              <li key={p.slug}>
+                                <Link href={`/products/${p.slug}/`} aria-current={cur(`/products/${p.slug}`)} onClick={closeAll}>
+                                  <span>{p.name}</span>{p.code && <em>{p.code}</em>}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="dd-soon">Details to follow</p>
+                        )}
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>

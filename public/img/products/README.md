@@ -24,5 +24,5 @@ Accepted: .jpg .jpeg .png .webp (any size; images are shown whole, never cropped
 | Arka | arka.jpg | arka-profile.jpg |
 
 Category cards / Railings / Doors: `../categories/` — `<category-slug>.jpg` (card), `railings-1.jpg`, `railings-2.jpg`, `doors-1.jpg`, `doors-2.jpg` (full-page images).
-Home page photos: see `tools/content.py` (IMAGES) and `assets/img/web/CREDITS.md`.
+Home page photos: names in `src/lib/content.ts` (IMAGES); drop the file in `public/img/` and the empty "Put image here" box is replaced automatically.
 The mapping product -> file lives in `data/products.json` (field `images`).

@@ -9,7 +9,7 @@ const old: Record<string, string> = {
 };
 
 const config: NextConfig = {
-  devIndicators: false, // hides the Next.js dev badge (the round N) that sat over the mobile nav logo
+  devIndicators: false,
   trailingSlash: true, // keeps the same URLs as the static site (canonical / sitemap unchanged)
   async redirects() {
     return Object.entries(old).flatMap(([from, to]) => [

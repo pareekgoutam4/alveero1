@@ -29,7 +29,7 @@ export default function Media({ cands, alt, cls = "", tone, frame, label, fit = 
   }
   return (
     <div className={`media ph ${cls}`} {...data} role="img" aria-label={`${alt} — image to be supplied`} style={style}>
-      <span className="slot">Image · {label || alt}</span>
+      <span className="slot">Put image here</span>
     </div>
   );
 }

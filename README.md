@@ -38,8 +38,14 @@ legacy-static/                the previous static site (kept, not used)
 ## Images — where to drop them
 - Products: `public/img/products/<slug>.jpg` (main) and `<slug>-profile.jpg` (profile drawing). .jpg .jpeg .png .webp .avif. Slugs: aero, aayam, veyra, vyka, axis, aaroh, vyom, mira, vanta, doma, glyde, slyde, telos, flex, aquora, arka.
 - Category cards: `public/img/categories/<category-slug>.jpg`; Railings / Doors full-page images: `railings-1.jpg`, `railings-2.jpg`, `doors-1.jpg`, `doors-2.jpg` (same folder).
-- Home page photos: names in `src/lib/content.ts` (IMAGES), e.g. `public/img/archdoor.jpg`. Until then Pinterest stand-ins in `public/img/web/` are used (NOT licensed — replace before launch).
+- Home page photos: names in `src/lib/content.ts` (IMAGES), e.g. `public/img/archdoor.jpg`. Until then every slot shows an empty "Put image here" box (the old Pinterest stand-ins were removed).
 - No placeholder? The `Media` component draws one automatically. Restart `npm run dev` (or rebuild) after adding files.
 
 ## Scroll
 Native browser scroll only: no smooth-scroll library, no wheel handlers, no parallax, no pinned sections.
+
+## Image drop filenames (put the file in `public/img/`, .jpg/.png/.webp; the "Put image here" box is replaced automatically)
+- Home hero: `hero.jpg` (or `archdoor.jpg`) — full-bleed, cover
+- Why Alveero: `why-1.jpg`, `why-2.jpg`, `why-3.jpg` (one per point 01 / 02 / 03)
+- Selected spaces: `study`, `darkshower`, `beige`, `officedoor`, `whitewc`, `conference` (`.jpg`) — see `src/lib/content.ts`
+- Category cards: `categories/<slug>.jpg`; product pages: `products/<slug>.jpg` and `<slug>-profile.jpg`

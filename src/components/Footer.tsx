@@ -25,7 +25,6 @@ export default function Footer() {
               <li><Link href="/#spaces">Selected spaces</Link></li>
               <li><Link href="/#finishes">Glass &amp; finishes</Link></li>
               <li><Link href="/#why">Why Alveero</Link></li>
-              <li><Link href="/#founder">Founder</Link></li>
             </ul>
           </div>
           <div>

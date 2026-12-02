@@ -5,16 +5,12 @@ import CtaBand from "@/components/CtaBand";
 import { Arrow } from "@/components/Icons";
 import { findImage } from "@/lib/images";
 import { CATEGORIES, FINISHES, GLASS_TYPES, IMAGES, SITE } from "@/lib/content";
-import { PRODUCTS, inCategory, specValue } from "@/lib/products";
 
 export const metadata = {
   alternates: { canonical: "/" },
   openGraph: { url: "/", type: "website", siteName: "Alveero", title: "Alveero — Architectural Aluminium Windows, Partitions & Shower Systems" },
 };
 
-const CARD_TONES = ["stone", "lilac", "", "green", "stone", "dark"];
-const CARD_FRAMES = ["grid", "grid", "three", "arch", "grid", "arch"];
-const SPACES: [number, string, string][] = [[1, "stone", "grid"], [2, "dark", "arch"], [3, "lilac", ""], [4, "", "three"], [5, "green", "arch"], [6, "stone", "grid"]];
 
 export default function Home() {
   const hero = findImage(IMAGES.hero);
@@ -28,12 +24,10 @@ export default function Home() {
           {hero ? (
             <div className="media has-img hero-media" data-tone="dark">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="bgblur" src={hero.src} alt="" aria-hidden="true" {...wh} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="fg" src={hero.src} alt="Interior with an Alveero aluminium and glass system" {...wh} fetchPriority="high" />
             </div>
           ) : (
-            <div className="media ph hero-media" data-tone="dark" data-frame="arch" role="img" aria-label="Hero image to be supplied"><span className="slot">Image · hero</span></div>
+            <div className="media ph hero-media" role="img" aria-label="Hero image — put image here"><span className="slot">Put image here</span></div>
           )}
           <div className="inner">
             <h1 className="wordmark">ALVEERO</h1>
@@ -58,8 +52,8 @@ export default function Home() {
             </div>
           </div>
           <div className="mf-imgs">
-            <div className="rv"><Slot k="about_a" alt="Glass partition" cls="a" tone="stone" label="about A" /></div>
-            <div className="rv d1"><Slot k="about_b" alt="Interior with aluminium system" cls="b" frame="grid" label="about B" /></div>
+            <div className="rv"><Slot k="about_a" alt="Glass partition" cls="a" label="about A" /></div>
+            <div className="rv d1"><Slot k="about_b" alt="Interior with aluminium system" cls="b" label="about B" /></div>
           </div>
           <div className="quote-row">
             <div className="rv"><div className="n">(01)</div><p>Inspired by modern architecture and the art of thoughtful design.</p></div>
@@ -74,9 +68,9 @@ export default function Home() {
             <p className="side rv">Aluminium systems that blend elegance with everyday function — bringing light, openness and character into the spaces we live in.</p>
           </div>
           <div className="coll">
-            {CATEGORIES.map((c, i) => (
+            {CATEGORIES.map((c) => (
               <Link key={c.slug} className="card rv" href={`/collections/${c.slug}/`}>
-                <Slot k={`cat_${c.slug}`} alt={c.name} cls="c-media" tone={CARD_TONES[i]} frame={CARD_FRAMES[i]} label={c.name} fit="contain" />
+                <Slot k={`cat_${c.slug}`} alt={c.name} cls="c-media" label={c.name} fit="contain" />
                 <div className="cap">
                   <div><h3 className="t">{c.name}</h3><div className="d">{c.line}</div></div>
                   <span className="ring" aria-hidden="true"><Arrow /></span>
@@ -86,41 +80,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="band" id="range">
-          <div className="wrap">
-            <div className="top">
-              <div><div className="kicker light rv">(The range)</div><h2 className="h2 band-h rv d1">{PRODUCTS.length} systems,<br />each with its own page.</h2></div>
-              <p className="rv d2">Windows, partitions, sliding and folding systems and shower cubicles — each with a specification table and key features. Railings and doors follow.</p>
-            </div>
-            <div className="contents">
-              {CATEGORIES.map((c) => {
-                const items = inCategory(c.slug);
-                return (
-                  <div className="ct" key={c.slug}>
-                    <h3><Link href={`/collections/${c.slug}/`}><span>{String(c.num).padStart(2, "0")}</span>{c.name}</Link></h3>
-                    <ul>
-                      {items.length ? items.map((p) => (
-                        <li key={p.slug}><Link href={`/products/${p.slug}/`}><span>{p.name}</span><em>{p.code || specValue(p, "Type") || ""}</em></Link></li>
-                      )) : <li className="soon">Details to follow</li>}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
         <section className="sec wrap" id="spaces">
           <div className="sec-head">
             <div><div className="kicker rv">(Selected spaces)</div><h2 className="h2 rv">Light finds<br />its way in.</h2></div>
             <p className="side rv">A glimpse of spaces shaped with slim aluminium frames and glass. Project details to follow.</p>
           </div>
           <div className="spaces">
-            {SPACES.map(([i, t, f]) => (
-              <div key={i} className={`sp s${i} rv${i % 2 === 0 ? " d1" : ""}`}>
-                <Slot k={`space_${i}`} alt={`Selected space ${i}`} tone={t} frame={f} label={`Selected space ${String(i).padStart(2, "0")}`} />
-                <div className="cap"><span>Selected space {String(i).padStart(2, "0")}</span><span>Details to follow</span></div>
-              </div>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <figure key={i} className="sp rv">
+                <Slot k={`space_${i}`} alt={`Selected space ${i}`} cls="sp-media" label={`Selected space ${String(i).padStart(2, "0")}`} fit="contain" />
+                <figcaption className="cap"><span>Selected space {String(i).padStart(2, "0")}</span><span>Details to follow</span></figcaption>
+              </figure>
             ))}
           </div>
         </section>
@@ -148,25 +118,17 @@ export default function Home() {
         <section className="sec wrap" id="why">
           <div className="sec-head"><div><div className="kicker rv">(Why Alveero)</div><h2 className="h2 rv">More than<br />a frame.</h2></div></div>
           <div className="why">
-            <div className="tile rv"><div className="row"><h3 className="h3">Slim by design</h3><span className="num">01</span></div><p>Profiles that step back, so the glass, the light and the view take the lead in every room.</p></div>
-            <div className="rv d1"><Slot k="why_a" alt="Slim aluminium frame detail" cls="hide-m" tone="stone" frame="grid" label="why A" fit="contain" /></div>
-            <div className="rv"><Slot k="why_b" alt="Shower enclosure" cls="hide-m" tone="dark" frame="arch" label="why B" fit="contain" /></div>
-            <div className="why-col">
-              <div className="tile rv d1"><div className="row"><h3 className="h3">One considered range</h3><span className="num">02</span></div><p>Windows, partitions, sliding systems and shower cubicles that share one design language from room to room.</p></div>
-              <div className="tile rv d2" style={{ background: "var(--soft2)" }}><div className="row"><h3 className="h3">Made for how it feels</h3><span className="num">03</span></div><p>Every system is chosen for how a space feels to live in — open, calm and full of light — not only how it looks.</p></div>
+            <div className="why-row rv">
+              <div className="why-txt"><span className="num">01</span><div><h3 className="h3">Slim by design</h3><p>Profiles that step back, so the glass, the light and the view take the lead in every room.</p></div></div>
+              <Slot k="why_1" alt="Slim by design" cls="why-media" fit="contain" label="Why Alveero 01" />
             </div>
-          </div>
-        </section>
-
-        <section className="sec wrap" id="founder">
-          <div className="founder">
-            <div className="rv"><Slot k="founder" alt="Sreyansh Jain" cls="fp" tone="stone" frame="portrait" label="founder portrait" /></div>
-            <div>
-              <div className="kicker rv">(Founder)</div>
-              <h2 className="name rv">Sreyansh Jain</h2>
-              <div className="role rv"><span className="chip c">Founder, Alveero</span><span className="chip">Founder &amp; CMD, WoodGuru</span><span className="chip">Surat</span></div>
-              <p className="rv d1">Alveero is founded by Sreyansh Jain, Founder and CMD of WoodGuru in Surat. His journey with WoodGuru began in 2016; Alveero carries that experience into architectural aluminium systems.</p>
-              <div className="facts rv d2"><div><b>2016</b><span>WoodGuru founded</span></div><div><b>Surat</b><span>Gujarat, India</span></div><div><b>Alveero</b><span>Aluminium systems</span></div></div>
+            <div className="why-row rv">
+              <div className="why-txt"><span className="num">02</span><div><h3 className="h3">One considered range</h3><p>Windows, partitions, sliding systems and shower cubicles that share one design language from room to room.</p></div></div>
+              <Slot k="why_2" alt="One considered range" cls="why-media" fit="contain" label="Why Alveero 02" />
+            </div>
+            <div className="why-row rv">
+              <div className="why-txt"><span className="num">03</span><div><h3 className="h3">Made for how it feels</h3><p>Every system is chosen for how a space feels to live in — open, calm and full of light — not only how it looks.</p></div></div>
+              <Slot k="why_3" alt="Made for how it feels" cls="why-media" fit="contain" label="Why Alveero 03" />
             </div>
           </div>
         </section>

@@ -51,26 +51,24 @@ export const FINISHES: [string, string][] = []; // [name, "#hex"] — finishes &
 
 // Image slots. Paths are relative to /public. First candidate that exists on disk wins
 // (bare name -> public/img/<name>.<ext>).
-// NOTE: public/img/web/pin-*.jpg are Pinterest stand-ins (reference only, NOT licensed) — replace before launch.
-const W = (n: string) => `img/web/pin-${n}.jpg`;
 export const IMAGES: Record<string, string[]> = {
-  hero: ["archdoor", W("18")],
-  about_a: ["study", W("01")],
-  about_b: ["kitchen", W("21")],
-  space_1: ["study", W("20")],
-  space_2: ["darkshower", W("03")],
-  space_3: ["beige", W("09")],
-  space_4: ["officedoor", W("22")],
-  space_5: ["whitewc", W("14")],
-  space_6: ["conference", W("25")],
-  why_a: ["travertine", W("23")],
-  why_b: ["darkshower", W("17")],
-  founder: ["founder"],
-  // category cards: drop public/img/categories/<slug>.jpg to replace the stand-in
-  "cat_sliding-windows": ["img/categories/sliding-windows", "kitchen", W("19")],
-  cat_partitions: ["img/categories/partitions", "conference", W("02")],
-  "cat_sliding-folding": ["img/categories/sliding-folding", "wardrobe", W("06")],
-  "cat_shower-cubicles": ["img/categories/shower-cubicles", "lilac", W("12")],
+  hero: ["archdoor", "hero"],
+  about_a: ["study"],
+  about_b: ["kitchen"],
+  space_1: ["study"],
+  space_2: ["darkshower"],
+  space_3: ["beige"],
+  space_4: ["officedoor"],
+  space_5: ["whitewc"],
+  space_6: ["conference"],
+  why_1: ["why-1", "travertine"],
+  why_2: ["why-2", "darkshower"],
+  why_3: ["why-3"],
+  // category cards: drop public/img/categories/<slug>.jpg to replace the empty "Put image here" box
+  "cat_sliding-windows": ["img/categories/sliding-windows", "kitchen"],
+  cat_partitions: ["img/categories/partitions", "conference"],
+  "cat_sliding-folding": ["img/categories/sliding-folding", "wardrobe"],
+  "cat_shower-cubicles": ["img/categories/shower-cubicles", "lilac"],
   cat_railings: ["img/categories/railings"],
   cat_doors: ["img/categories/doors"],
   railings_1: ["img/categories/railings-1"], railings_2: ["img/categories/railings-2"],
