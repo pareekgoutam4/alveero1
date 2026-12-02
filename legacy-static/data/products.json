@@ -1,0 +1,725 @@
+{
+ "_note": "Single source of product content (from 'Alveero Brochure Content - Product Pages'). 'images' = where each product's photos go: drop a .jpg/.png/.webp with that base name into assets/img/products/ and run `python tools/build.py`. Until a file exists a placeholder is shown.",
+ "products": [
+  {
+   "slug": "aero",
+   "name": "Aero",
+   "code": "ALV-8",
+   "category": "sliding-windows",
+   "tagline": "Compact. Clean. Everyday windows made easy.",
+   "description": "A slim, lightweight sliding window system for homes and apartments where openings are small to medium. Simple to fit and easy to operate.",
+   "caption": "Sliding window · Maximum height 1800 mm",
+   "spec": [
+    [
+     "Series",
+     "ALV-8"
+    ],
+    [
+     "2 Track Width",
+     "48 mm"
+    ],
+    [
+     "3 Track Width",
+     "86 mm"
+    ],
+    [
+     "Track Bottom Height",
+     "40 mm"
+    ],
+    [
+     "Interlock Size",
+     "20 mm"
+    ],
+    [
+     "Maximum Height",
+     "1800 mm"
+    ],
+    [
+     "Glass Thickness",
+     "5–8 mm"
+    ],
+    [
+     "Glass Type",
+     "Toughened, DGU, Laminated"
+    ]
+   ],
+   "features": [
+    "Slim profile for a clean look",
+    "Available in 2-track and 3-track",
+    "Smooth sliding operation",
+    "Suitable for residential windows"
+   ],
+   "images": {
+    "main": "assets/img/products/aero.jpg",
+    "profile": "assets/img/products/aero-profile.jpg"
+   }
+  },
+  {
+   "slug": "aayam",
+   "name": "Aayam",
+   "code": "ALV-1",
+   "category": "sliding-windows",
+   "tagline": "Balanced design for everyday living.",
+   "description": "A versatile sliding window system for bedrooms, living rooms and standard-height openings, with support for a wide glass range.",
+   "caption": "Sliding window · Maximum height 2100 mm",
+   "spec": [
+    [
+     "Series",
+     "ALV-1"
+    ],
+    [
+     "2 Track Width",
+     "65 mm"
+    ],
+    [
+     "3 Track Width",
+     "100 mm"
+    ],
+    [
+     "Track Bottom Height",
+     "49 mm"
+    ],
+    [
+     "Interlock Size",
+     "18 mm"
+    ],
+    [
+     "Maximum Height",
+     "2100 mm"
+    ],
+    [
+     "Glass Thickness",
+     "5–12 mm"
+    ],
+    [
+     "Glass Type",
+     "Toughened, DGU, Laminated"
+    ]
+   ],
+   "features": [
+    "Suits standard-height openings up to 2100 mm",
+    "2-track and 3-track options",
+    "Wide glass range, 5 to 12 mm",
+    "Smooth, quiet sliding"
+   ],
+   "images": {
+    "main": "assets/img/products/aayam.jpg",
+    "profile": "assets/img/products/aayam-profile.jpg"
+   }
+  },
+  {
+   "slug": "veyra",
+   "name": "Veyra",
+   "code": "ALV-14",
+   "category": "sliding-windows",
+   "tagline": "Slim lines, tall openings.",
+   "description": "A refined sliding window system for modern homes and offices, with a low track and a maximum height of 2100 mm.",
+   "caption": "Sliding window · Maximum height 2100 mm",
+   "spec": [
+    [
+     "Series",
+     "ALV-14"
+    ],
+    [
+     "2 Track Width",
+     "75 mm"
+    ],
+    [
+     "3 Track Width",
+     "110 mm"
+    ],
+    [
+     "Track Bottom Height",
+     "32 mm"
+    ],
+    [
+     "Interlock Size",
+     "20 mm"
+    ],
+    [
+     "Maximum Height",
+     "2100 mm"
+    ],
+    [
+     "Glass Thickness",
+     "5–12 mm"
+    ],
+    [
+     "Glass Type",
+     "Toughened, DGU, Laminated"
+    ]
+   ],
+   "features": [
+    "Low track bottom height (32 mm) for easier cleaning",
+    "2-track and 3-track options",
+    "Suitable for 5 to 12 mm glass",
+    "Modern, minimal look"
+   ],
+   "images": {
+    "main": "assets/img/products/veyra.jpg",
+    "profile": "assets/img/products/veyra-profile.jpg"
+   }
+  },
+  {
+   "slug": "vyka",
+   "name": "Vyka",
+   "code": "ALV-17",
+   "category": "sliding-windows",
+   "tagline": "Strong frame, smooth glide.",
+   "description": "A sturdy sliding window system with a deeper track, made for homes and commercial spaces up to 1800 mm in height.",
+   "caption": "Sliding window · Maximum height 1800 mm",
+   "spec": [
+    [
+     "Series",
+     "ALV-17"
+    ],
+    [
+     "2 Track Width",
+     "75 mm"
+    ],
+    [
+     "3 Track Width",
+     "110 mm"
+    ],
+    [
+     "Track Bottom Height",
+     "45 mm"
+    ],
+    [
+     "Interlock Size",
+     "20 mm"
+    ],
+    [
+     "Maximum Height",
+     "1800 mm"
+    ],
+    [
+     "Glass Thickness",
+     "5–12 mm"
+    ],
+    [
+     "Glass Type",
+     "Toughened, DGU, Laminated"
+    ]
+   ],
+   "features": [
+    "Deeper track bottom (45 mm)",
+    "2-track and 3-track options",
+    "Suitable for 5 to 12 mm glass",
+    "Reliable everyday performance"
+   ],
+   "images": {
+    "main": "assets/img/products/vyka.jpg",
+    "profile": "assets/img/products/vyka-profile.jpg"
+   }
+  },
+  {
+   "slug": "axis",
+   "name": "Axis",
+   "code": "ALV-20",
+   "category": "sliding-windows",
+   "tagline": "Taller glass. Stronger presence.",
+   "description": "A robust sliding window system for larger openings and heavier glass, ideal for premium residences and commercial projects.",
+   "caption": "Sliding window · Maximum height 2700 mm",
+   "spec": [
+    [
+     "Series",
+     "ALV-20"
+    ],
+    [
+     "2 Track Width",
+     "85 mm"
+    ],
+    [
+     "3 Track Width",
+     "120 mm"
+    ],
+    [
+     "Track Bottom Height",
+     "48 mm"
+    ],
+    [
+     "Interlock Size",
+     "20 mm"
+    ],
+    [
+     "Maximum Height",
+     "2700 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–28 mm"
+    ],
+    [
+     "Glass Type",
+     "Toughened, DGU, Laminated"
+    ]
+   ],
+   "features": [
+    "Maximum height up to 2700 mm",
+    "Supports glass from 8 to 28 mm",
+    "2-track and 3-track options",
+    "Suited to large openings"
+   ],
+   "images": {
+    "main": "assets/img/products/axis.jpg",
+    "profile": "assets/img/products/axis-profile.jpg"
+   }
+  },
+  {
+   "slug": "aaroh",
+   "name": "Aaroh",
+   "code": "ALV-23",
+   "category": "sliding-windows",
+   "tagline": "Rise to larger spaces.",
+   "description": "A heavy-duty sliding system for tall, wide openings. Its low track and wide interlock suit large glass panels.",
+   "caption": "Sliding window · Maximum height 3400 mm",
+   "spec": [
+    [
+     "Series",
+     "ALV-23"
+    ],
+    [
+     "2 Track Width",
+     "100 mm"
+    ],
+    [
+     "3 Track Width",
+     "150 mm"
+    ],
+    [
+     "Track Bottom Height",
+     "31 mm"
+    ],
+    [
+     "Interlock Size",
+     "27 mm"
+    ],
+    [
+     "Maximum Height",
+     "3400 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–28 mm"
+    ],
+    [
+     "Glass Type",
+     "Toughened, DGU, Laminated"
+    ]
+   ],
+   "features": [
+    "Maximum height up to 3400 mm",
+    "Low track bottom (31 mm) for a sleek threshold",
+    "Wide 27 mm interlock",
+    "Supports glass from 8 to 28 mm"
+   ],
+   "images": {
+    "main": "assets/img/products/aaroh.jpg",
+    "profile": "assets/img/products/aaroh-profile.jpg"
+   }
+  },
+  {
+   "slug": "vyom",
+   "name": "Vyom",
+   "code": "ALV-26",
+   "category": "sliding-windows",
+   "tagline": "Open sky, open design.",
+   "description": "A large-format sliding system for panoramic views and statement openings in villas, hospitality and commercial spaces.",
+   "caption": "Sliding window · Maximum height 3700 mm",
+   "spec": [
+    [
+     "Series",
+     "ALV-26"
+    ],
+    [
+     "2 Track Width",
+     "113 mm"
+    ],
+    [
+     "3 Track Width",
+     "168 mm"
+    ],
+    [
+     "Track Bottom Height",
+     "34 mm"
+    ],
+    [
+     "Interlock Size",
+     "18 mm"
+    ],
+    [
+     "Maximum Height",
+     "3700 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–32 mm"
+    ],
+    [
+     "Glass Type",
+     "Toughened, DGU, Laminated"
+    ]
+   ],
+   "features": [
+    "Maximum height up to 3700 mm",
+    "Supports glass from 8 to 32 mm",
+    "Low track bottom (34 mm)",
+    "Built for panoramic openings"
+   ],
+   "images": {
+    "main": "assets/img/products/vyom.jpg",
+    "profile": "assets/img/products/vyom-profile.jpg"
+   }
+  },
+  {
+   "slug": "mira",
+   "name": "Mira",
+   "code": "ALV-29",
+   "category": "sliding-windows",
+   "tagline": "Our flagship for the grandest openings.",
+   "description": "The largest system in the Alveero sliding range, designed for floor-to-ceiling glass and landmark projects.",
+   "caption": "Sliding window · Maximum height 4500 mm",
+   "spec": [
+    [
+     "Series",
+     "ALV-29"
+    ],
+    [
+     "2 Track Width",
+     "114 mm"
+    ],
+    [
+     "3 Track Width",
+     "170 mm"
+    ],
+    [
+     "Track Bottom Height",
+     "36 mm"
+    ],
+    [
+     "Interlock Size",
+     "19 mm"
+    ],
+    [
+     "Maximum Height",
+     "4500 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–32 mm"
+    ],
+    [
+     "Glass Type",
+     "Toughened, DGU, Laminated"
+    ]
+   ],
+   "features": [
+    "Maximum height up to 4500 mm",
+    "Supports glass from 8 to 32 mm",
+    "2-track and 3-track options",
+    "Ideal for floor-to-ceiling installations"
+   ],
+   "images": {
+    "main": "assets/img/products/mira.jpg",
+    "profile": "assets/img/products/mira-profile.jpg"
+   }
+  },
+  {
+   "slug": "vanta",
+   "name": "Vanta",
+   "code": null,
+   "category": "partitions",
+   "tagline": "Clear separation, clean sightlines.",
+   "description": "A fixed glass partition system for offices, homes and commercial interiors. A slim profile keeps the focus on the glass.",
+   "caption": "Fixed glass partition",
+   "spec": [
+    [
+     "Type",
+     "Fixed partition"
+    ],
+    [
+     "Profile Size",
+     "16 × 45 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–10 mm"
+    ],
+    [
+     "Glass Type",
+     "8.52 laminated / clear"
+    ]
+   ],
+   "features": [
+    "Slim 16 × 45 mm profile",
+    "Clean, frame-light look",
+    "Laminated or clear glass options",
+    "Suits offices, homes and retail"
+   ],
+   "images": {
+    "main": "assets/img/products/vanta.jpg",
+    "profile": "assets/img/products/vanta-profile.jpg"
+   }
+  },
+  {
+   "slug": "doma",
+   "name": "Doma",
+   "code": null,
+   "category": "partitions",
+   "tagline": "Workspaces, defined.",
+   "description": "A fixed partition and door system for office cabins and meeting rooms, giving a complete glass cabin from one system.",
+   "caption": "Office cabin with glass partition and door",
+   "spec": [
+    [
+     "Type",
+     "Fixed + door"
+    ],
+    [
+     "Profile Size",
+     "45 × 25 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–10–12 mm"
+    ],
+    [
+     "Glass Type",
+     "8.52 laminated / clear"
+    ]
+   ],
+   "features": [
+    "Fixed panels and door in one system",
+    "45 × 25 mm profile",
+    "Glass options up to 12 mm",
+    "Made for office cabins"
+   ],
+   "images": {
+    "main": "assets/img/products/doma.jpg",
+    "profile": "assets/img/products/doma-profile.jpg"
+   }
+  },
+  {
+   "slug": "glyde",
+   "name": "Glyde",
+   "code": null,
+   "category": "sliding-folding",
+   "tagline": "Effortless sliding, slim profile.",
+   "description": "A slim sliding system for windows and doors, with a minimal frame and smooth movement.",
+   "caption": "Sliding window / door",
+   "spec": [
+    [
+     "Type",
+     "Sliding window / door"
+    ],
+    [
+     "Profile Size",
+     "10 × 42 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–10 mm"
+    ],
+    [
+     "Glass Type",
+     "8.52 laminated / clear"
+    ]
+   ],
+   "features": [
+    "Slim 10 × 42 mm profile",
+    "Works for both windows and doors",
+    "Smooth sliding",
+    "Laminated or clear glass options"
+   ],
+   "images": {
+    "main": "assets/img/products/glyde.jpg",
+    "profile": "assets/img/products/glyde-profile.jpg"
+   }
+  },
+  {
+   "slug": "slyde",
+   "name": "Slyde",
+   "code": null,
+   "category": "sliding-folding",
+   "tagline": "Three shutters. One seamless opening.",
+   "description": "Our 45 mm perfect series sliding system with a 3-shutter configuration, for wide openings with a wider glass range.",
+   "caption": "3-shutter sliding system",
+   "spec": [
+    [
+     "Type",
+     "Sliding, 3 shutter"
+    ],
+    [
+     "Series Profile",
+     "45 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–10–12 mm"
+    ],
+    [
+     "Glass Type",
+     "10.52 / 12.52 laminated"
+    ]
+   ],
+   "features": [
+    "3-shutter sliding configuration",
+    "45 mm series profile",
+    "Supports up to 12 mm glass",
+    "Laminated glass for added safety"
+   ],
+   "images": {
+    "main": "assets/img/products/slyde.jpg",
+    "profile": "assets/img/products/slyde-profile.jpg"
+   }
+  },
+  {
+   "slug": "telos",
+   "name": "Telos",
+   "code": null,
+   "category": "sliding-folding",
+   "tagline": "Wide openings, folding away.",
+   "description": "A telescopic sliding door system where panels slide over one another, for wide openings with a compact stack.",
+   "caption": "Telescopic sliding door",
+   "spec": [
+    [
+     "Type",
+     "Telescopic sliding door"
+    ],
+    [
+     "Profile Size",
+     "7 × 45 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–10 mm"
+    ],
+    [
+     "Glass Type",
+     "8.52 laminated / clear"
+    ]
+   ],
+   "features": [
+    "Telescopic panels for wide openings",
+    "Ultra-slim 7 × 45 mm profile",
+    "Laminated or clear glass options",
+    "Space-saving panel stack"
+   ],
+   "images": {
+    "main": "assets/img/products/telos.jpg",
+    "profile": "assets/img/products/telos-profile.jpg"
+   }
+  },
+  {
+   "slug": "flex",
+   "name": "Flex",
+   "code": null,
+   "category": "sliding-folding",
+   "tagline": "Fold open. Open up.",
+   "description": "A sliding-folding system that opens a full wall for patios, balconies and café fronts.",
+   "caption": "Sliding folding door",
+   "spec": [
+    [
+     "Type",
+     "Sliding folding"
+    ],
+    [
+     "Profile Size",
+     "35 × 16 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–10 mm"
+    ],
+    [
+     "Glass Type",
+     "8.52 laminated / clear"
+    ]
+   ],
+   "features": [
+    "Panels fold and stack to the side",
+    "Slim 35 × 16 mm profile",
+    "Laminated or clear glass options",
+    "Ideal for patios, balconies and storefronts"
+   ],
+   "images": {
+    "main": "assets/img/products/flex.jpg",
+    "profile": "assets/img/products/flex-profile.jpg"
+   }
+  },
+  {
+   "slug": "aquora",
+   "name": "Aquora",
+   "code": null,
+   "category": "shower-cubicles",
+   "tagline": "Fold in. Step out.",
+   "description": "A folding shower cubicle system that saves space and keeps the bathroom open and bright.",
+   "caption": "Folding shower cubicle",
+   "spec": [
+    [
+     "Type",
+     "Folding shower cubicle"
+    ],
+    [
+     "Profile Size",
+     "16 × 45 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–10–12 mm"
+    ],
+    [
+     "Glass Type",
+     "8.52 laminated / clear"
+    ]
+   ],
+   "features": [
+    "Folding door saves space",
+    "Slim 16 × 45 mm profile",
+    "Glass options up to 12 mm",
+    "Clean, modern bathroom look"
+   ],
+   "images": {
+    "main": "assets/img/products/aquora.jpg",
+    "profile": "assets/img/products/aquora-profile.jpg"
+   }
+  },
+  {
+   "slug": "arka",
+   "name": "Arka",
+   "code": null,
+   "category": "shower-cubicles",
+   "tagline": "Simple, sleek shower enclosures.",
+   "description": "A shower cubicle system with a slim frame for a clean, modern bathroom.",
+   "caption": "Shower cubicle",
+   "spec": [
+    [
+     "Type",
+     "Shower cubicle"
+    ],
+    [
+     "Profile Size",
+     "50 × 16 mm"
+    ],
+    [
+     "Glass Thickness",
+     "8–10 mm"
+    ],
+    [
+     "Glass Type",
+     "8.52 laminated / clear"
+    ]
+   ],
+   "features": [
+    "Slim 50 × 16 mm profile",
+    "Laminated or clear glass options",
+    "Minimal, easy-to-clean design",
+    "Suits residential and hospitality bathrooms"
+   ],
+   "images": {
+    "main": "assets/img/products/arka.jpg",
+    "profile": "assets/img/products/arka-profile.jpg"
+   }
+  }
+ ]
+}
