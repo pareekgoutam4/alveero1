@@ -52,8 +52,8 @@ export default function Home() {
             </div>
           </div>
           <div className="mf-imgs">
-            <div className="rv"><Slot k="about_a" alt="Glass partition" cls="a" label="about A" /></div>
-            <div className="rv d1"><Slot k="about_b" alt="Interior with aluminium system" cls="b" label="about B" /></div>
+            <div className="rv"><Slot k="about_a" alt="Living room with full-height glass overlooking a garden" cls="a" label="about A" /></div>
+            <div className="rv d1"><Slot k="about_b" alt="Dining room with a ribbed glass partition" cls="b" label="about B" /></div>
           </div>
           <div className="quote-row">
             <div className="rv"><div className="n">(01)</div><p>Inspired by modern architecture and the art of thoughtful design.</p></div>

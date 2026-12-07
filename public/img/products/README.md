@@ -1,6 +1,6 @@
 # Product images — where they go
 
-Drop the photos here, named after the product slug, then run `python tools/build.py`
+Drop the photos here, named after the product slug. Restart `npm run dev` (or rebuild) after adding files — Next picks them up automatically.
 (or just refresh if the file name already matches — pages only need a rebuild to pick up new files).
 Accepted: .jpg .jpeg .png .webp (any size; images are shown whole, never cropped).
 

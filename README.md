@@ -1,6 +1,6 @@
-# Alveero — website (Next.js)
+﻿# Alveero — website (Next.js)
 
-Next.js App Router + TypeScript. The design is the same CSS as the earlier static site (`src/app/globals.css`), pixel-identical.
+Next.js App Router + TypeScript. The design lives in `src/app/globals.css`.
 Content is data-driven: **no build script, no Python.**
 
 ## Run
@@ -26,8 +26,8 @@ src/app/products/[slug]/      /products/<slug>   (16 pages, generateStaticParams
 src/app/collections/[slug]/   /collections/<slug> (6 pages)
 src/app/contact/page.tsx      /contact  (enquiry form -> opens an email draft)
 src/app/not-found.tsx · sitemap.ts · robots.ts
-next.config.ts                old /windows.html /partitions.html /showers.html /slyde.html redirects, trailingSlash
-legacy-static/                the previous static site (kept, not used)
+next.config.ts                trailingSlash; URL redirects from old /windows.html /partitions.html /showers.html /slyde.html
+public/                       fonts and images (drop files here — see below)
 ```
 
 ## Edit content

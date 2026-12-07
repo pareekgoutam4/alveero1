@@ -97,8 +97,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
         <section className="wrap pp-profile">
-          <div className="kicker">(Profile)</div>
-          <Media cands={p.images.profile} alt={`${p.name} profile section drawing`} cls="prof-media" tone="stone" frame="none" label={`${p.name} · profile drawing`} fit="contain" />
+          <div className="kicker">(System detail)</div>
+          <Media cands={p.images.profile} alt={`${p.name} system detail`} cls="prof-media" tone="stone" frame="none" label={`${p.name} · system detail`} fit="contain" />
         </section>
         <CtaBand title={`Interested in ${p.name}?`} sub="Tell us about your opening." href={enquire} label="Send an enquiry" />
         <section className="sec wrap related">
