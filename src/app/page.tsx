@@ -19,7 +19,7 @@ export default function Home() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: "Alveero", url: SITE.url,
         description: "Architectural aluminium windows, partitions, sliding and folding systems, shower cubicles, railings and doors." }} />
-      <main id="main">
+      <main id="main" className="home">
         <section className="hero" id="top">
           {hero ? (
             <div className="media has-img hero-media" data-tone="dark">

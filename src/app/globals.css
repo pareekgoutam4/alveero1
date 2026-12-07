@@ -51,6 +51,7 @@ section{position:relative}
 .media.has-img img{display:block;width:100%;height:auto}
 .media.has-img.fit-contain{background:var(--soft);aspect-ratio:var(--ar,4/3)!important;position:relative}
 .media.has-img.fit-contain img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.home .media.has-img.fit-contain img{object-fit:cover}
 
 
 /* ---------- floating pill nav ---------- */
@@ -589,7 +590,7 @@ footer{background:var(--footer-bg)}
 .bar .track{background:var(--track)}
 .why-txt .num,.tile .num{color:var(--num)}
 
-/* hero: FULL-BLEED photo (cover, edge to edge, 100svh) — hero only; every other slot never crops */
+/* Full-bleed hero with a mobile focal point. */
 .hero{min-height:max(560px,100vh);min-height:max(560px,100svh)}
 .hero .media.has-img{position:absolute;inset:0;height:100%}
 .hero .media img.fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
