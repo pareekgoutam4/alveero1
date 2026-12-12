@@ -3,6 +3,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ClientEffects from "@/components/ClientEffects";
+import FloatingActions from "@/components/FloatingActions";
 import { CATEGORIES, SITE } from "@/lib/content";
 import { inCategory } from "@/lib/products";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav groups={MENU} />
         {children}
         <Footer />
+        <FloatingActions />
         <ClientEffects />
       </body>
     </html>

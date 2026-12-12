@@ -145,11 +145,12 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
               </div>
             </div>
           </div>
+          <Link href="/about/" aria-current={cur("/about")} onClick={closeAll}>About</Link>
           <Link href="/#spaces" onClick={closeAll}>Spaces</Link>
           <Link href="/#why" onClick={closeAll}>Why Alveero</Link>
           <Link href="/contact/" aria-current={cur("/contact")} onClick={closeAll}>Contact</Link>
         </div>
-        <Link className="nav-cta" href="/contact/" onClick={closeAll}>Enquire</Link>
+        <Link className="nav-cta" href="/contact/" onClick={closeAll}>Inquire</Link>
         <button className="burger" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu"
           onClick={() => { setOpen((o) => !o); setDd(false); }}>
           <i />

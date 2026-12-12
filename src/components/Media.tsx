@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { findImage } from "@/lib/images";
 import { IMAGES } from "@/lib/content";
 
@@ -10,20 +11,32 @@ type Props = {
   label?: string;
   /** natural = image shown whole at its own proportions; contain = fixed-ratio box, image shown whole inside (never cropped) */
   fit?: "natural" | "contain";
+  /** above-the-fold only: preloads the image (next/image priority) */
   eager?: boolean;
+  /** responsive sizes hint for next/image (which width to download) */
+  sizes?: string;
   style?: React.CSSProperties;
 };
 
-/** The one image / placeholder component. Reads files from /public (see public/img/products/README.md). */
-export default function Media({ cands, alt, cls = "", tone, frame, label, fit = "natural", eager = false, style }: Props) {
+const DEFAULT_SIZES = {
+  contain: "(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 34vw",
+  natural: "(max-width: 820px) 100vw, 70vw",
+};
+
+/** The one image / placeholder component. Reads files from /public and serves them through next/image (resized, AVIF/WebP, lazy). */
+export default function Media({ cands, alt, cls = "", tone, frame, fit = "natural", eager = false, sizes, style }: Props) {
   const f = findImage(cands);
   const data = { "data-tone": tone || undefined, "data-frame": frame || undefined };
   if (f) {
+    const sz = sizes ?? DEFAULT_SIZES[fit];
+    const loading = eager ? { priority: true } : { loading: "lazy" as const };
     return (
       <div className={`media has-img ${fit === "contain" ? "fit-contain " : ""}${cls}`} {...data} style={style}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={f.src} alt={alt} width={f.width} height={f.height}
-          {...(eager ? { fetchPriority: "high" as const } : { loading: "lazy" as const, decoding: "async" as const })} />
+        {fit === "contain" || !f.width || !f.height ? (
+          <Image src={f.src} alt={alt} fill sizes={sz} {...loading} />
+        ) : (
+          <Image src={f.src} alt={alt} width={f.width} height={f.height} sizes={sz} {...loading} />
+        )}
       </div>
     );
   }

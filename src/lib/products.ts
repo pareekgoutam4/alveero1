@@ -11,7 +11,8 @@ export type Product = {
   caption: string;
   spec: [string, string][];
   features: string[];
-  images: { main: string; profile: string };
+  images: { main: string; profile: string; card: string };
+  previousName?: string;
 };
 
 export const PRODUCTS = data.products as Product[];

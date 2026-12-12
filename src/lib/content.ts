@@ -1,13 +1,13 @@
 // Site-wide content that is NOT per-product. Product content lives in /data/products.json.
+import { CONTACT } from "./site-config";
 
 export const SITE = {
   name: "Alveero",
   url: "https://alveero1.vercel.app", // change to the final domain before launch (canonical, sitemap)
   tagline: "Framing the way you feel.",
-  email: "hello@alveero.example", // PLACEHOLDER — real contact details to come from the client
-  phone: "+91 00000 00000", // PLACEHOLDER
-  address: "Address to confirm", // PLACEHOLDER
-  contactIsPlaceholder: true,
+  email: CONTACT.email,
+  phone: CONTACT.phoneDisplay,
+  address: CONTACT.address,
 };
 
 export type Category = {
@@ -22,16 +22,16 @@ export type Category = {
 
 export const CATEGORIES: Category[] = [
   { slug: "sliding-windows", name: "Sliding Windows", short: "Windows", num: 1,
-    intro: "Eight sliding window systems, from the slim AERO (ALV-8) for small to medium openings to MIRA (ALV-29) for floor-to-ceiling glass up to 4500 mm tall. Compare every series side by side below.",
+    intro: "Eight sliding window systems, from the compact LINEA (ALV-8) for small to medium openings to ATRIUM (ALV-29) for floor-to-ceiling glass up to 4500 mm tall. Compare every series side by side below.",
     line: "Eight series · up to 4500 mm tall" },
   { slug: "partitions", name: "Partitions", short: "Partitions", num: 2,
-    intro: "Glass partition systems for offices, homes and commercial interiors: VANTA for fixed partitions and DOMA for office cabins with a door in the same system.",
+    intro: "Glass partition systems for offices, homes and commercial interiors: GRID for fixed partitions and FRAME for office cabins with a door in the same system.",
     line: "Fixed partitions · fixed + door" },
   { slug: "sliding-folding", name: "Sliding & Folding Systems", short: "Sliding & Folding", num: 3,
-    intro: "Sliding, telescopic and folding systems for windows, doors and wide openings: GLYDE, SLYDE, TELOS and FLEX.",
+    intro: "Sliding, telescopic and folding systems for windows, doors and wide openings: SLIDE, PRISM, EXTENT and FOLD.",
     line: "Sliding · 3-shutter · telescopic · folding" },
   { slug: "shower-cubicles", name: "Shower Cubicles", short: "Showers", num: 4,
-    intro: "Shower cubicle systems with slim aluminium frames: AQUORA, a folding cubicle, and ARKA, a simple sleek enclosure.",
+    intro: "Shower cubicle systems with slim aluminium frames: PIVOT, a folding cubicle, and CLEAR, a simple sleek enclosure.",
     line: "Folding cubicle · shower cubicle" },
   { slug: "railings", name: "Railings", short: "Railings", num: 5, gallery: 2,
     intro: "Railing systems from Alveero. Product details, specifications and imagery for this range are being prepared — get in touch to talk about your project.",
@@ -41,12 +41,6 @@ export const CATEGORIES: Category[] = [
     line: "Details to follow" },
 ];
 
-export const GLASS_TYPES: [string, string][] = [
-  ["Toughened", "Listed for the sliding window series (ALV-1 to ALV-29)."],
-  ["DGU", "Double-glazed unit. Listed for the sliding window series."],
-  ["Laminated", "Listed across window, partition, sliding and shower systems; e.g. 8.52, 10.52 and 12.52 laminated."],
-  ["Clear", "Clear glass is listed with partition, sliding, folding and shower systems."],
-];
 export const FINISHES: [string, string][] = []; // [name, "#hex"] — finishes & colour options are [TBC]; empty = "on request" note
 
 // Image slots. Paths are relative to /public. First candidate that exists on disk wins

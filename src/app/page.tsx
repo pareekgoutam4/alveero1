@@ -1,10 +1,22 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Slot } from "@/components/Media";
 import JsonLd from "@/components/JsonLd";
 import CtaBand from "@/components/CtaBand";
+import GlassGuide from "@/components/GlassGuide";
 import { Arrow } from "@/components/Icons";
 import { findImage } from "@/lib/images";
-import { CATEGORIES, FINISHES, GLASS_TYPES, IMAGES, SITE } from "@/lib/content";
+import { CATEGORIES, IMAGES, SITE } from "@/lib/content";
+
+// Spaces & Applications — labels match what each photo shows
+const SPACES: { k: string; title: string; system: string }[] = [
+  { k: "space_1", title: "Living Room", system: "Floor-to-ceiling sliding glass to the garden" },
+  { k: "space_2", title: "Bedroom", system: "Slim sliding windows" },
+  { k: "space_3", title: "Office & Workspace", system: "Glass partitions and cabins" },
+  { k: "space_4", title: "Staircase & Double-Height", system: "Glass railings and tall windows" },
+  { k: "space_5", title: "Entrance & Courtyard", system: "Full-height glass doors" },
+  { k: "space_6", title: "Verandah & Corridor", system: "Sliding glass walls that open up" },
+];
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -14,7 +26,6 @@ export const metadata = {
 
 export default function Home() {
   const hero = findImage(IMAGES.hero);
-  const wh = hero?.width ? { width: hero.width, height: hero.height } : {};
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: "Alveero", url: SITE.url,
@@ -23,8 +34,7 @@ export default function Home() {
         <section className="hero" id="top">
           {hero ? (
             <div className="media has-img hero-media" data-tone="dark">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="fg" src={hero.src} alt="Interior with an Alveero aluminium and glass system" {...wh} fetchPriority="high" />
+              <Image className="fg" src={hero.src} alt="Interior with an Alveero aluminium and glass system" fill priority sizes="100vw" />
             </div>
           ) : (
             <div className="media ph hero-media" role="img" aria-label="Hero image — put image here"><span className="slot">Put image here</span></div>
@@ -42,29 +52,30 @@ export default function Home() {
         </section>
 
         <section className="manifesto wrap" id="about">
-          <div className="kicker rv">(About)</div>
+          <div className="kicker rv">(About Alveero)</div>
           <div className="mf-top" style={{ marginTop: 28 }}>
-            <div className="mf-title"><h2 className="display">Every space</h2><span className="trail rv d1">has a story. <em>Every frame shapes it.</em></span></div>
+            <h2 className="mf-statement rv">Every space has a story. <span>Every frame shapes it.</span></h2>
             <div className="mf-copy rv d2">
-              <p>Some spaces make you pause. The way sunlight finds its way in, the way a view becomes part of your home, the way every detail comes together to create a feeling.</p>
-              <p>At Alveero, we believe that the beauty of a space lies not only in what we see, but in how it makes us feel.</p>
-              <a className="btn" href="#collections"><span className="pill">Explore collections</span><span className="circ"><Arrow /></span></a>
+              <p>Alveero is a Surat-based brand of architectural aluminium windows, partitions, sliding and folding systems and shower cubicles — designed so the frame steps back and the light, the view and the space take the lead.</p>
+              <p>We believe the beauty of a space lies not only in what we see, but in how it makes us feel.</p>
+              <Link className="btn" href="/about/"><span className="pill">More about Alveero</span><span className="circ"><Arrow /></span></Link>
             </div>
           </div>
           <div className="mf-imgs">
-            <div className="rv"><Slot k="about_a" alt="Living room with full-height glass overlooking a garden" cls="a" label="about A" /></div>
-            <div className="rv d1"><Slot k="about_b" alt="Dining room with a ribbed glass partition" cls="b" label="about B" /></div>
-          </div>
-          <div className="quote-row">
-            <div className="rv"><div className="n">(01)</div><p>Inspired by modern architecture and the art of thoughtful design.</p></div>
-            <div className="rv d1"><div className="n">(02)</div><p>A window is more than a frame. A partition is more than a boundary.</p></div>
-            <div className="rv d2"><div className="n">(03)</div><p>They shape perspectives, connect spaces, and create room for life to unfold.</p></div>
+            <figure className="mf-fig rv">
+              <Slot k="about_a" alt="Living room with full-height glass overlooking a garden" cls="a" label="about A" sizes="(max-width: 600px) 100vw, 50vw" />
+              <figcaption><span className="n">(01)</span><p><b>A window is more than a frame.</b> Full-height sliding glass turns the garden into part of the living room.</p></figcaption>
+            </figure>
+            <figure className="mf-fig rv d1">
+              <Slot k="about_b" alt="Dining room with a ribbed glass partition" cls="b" label="about B" sizes="(max-width: 600px) 100vw, 50vw" />
+              <figcaption><span className="n">(02)</span><p><b>A partition is more than a boundary.</b> Slim-framed glass separates dining from living while the light still flows through.</p></figcaption>
+            </figure>
           </div>
         </section>
 
         <section className="sec wrap" id="collections">
           <div className="sec-head">
-            <div><div className="kicker rv">(Collections)</div><h2 className="h2 rv">Six collections,<br />one quiet language.</h2></div>
+            <div><div className="kicker rv">(Collections)</div><h2 className="h2 rv">Our collections,<br />one quiet language.</h2></div>
             <p className="side rv">Aluminium systems that blend elegance with everyday function — bringing light, openness and character into the spaces we live in.</p>
           </div>
           <div className="coll">
@@ -82,14 +93,15 @@ export default function Home() {
 
         <section className="sec wrap" id="spaces">
           <div className="sec-head">
-            <div><div className="kicker rv">(Selected spaces)</div><h2 className="h2 rv">Light finds<br />its way in.</h2></div>
-            <p className="side rv">A glimpse of spaces shaped with slim aluminium frames and glass. Project details to follow.</p>
+            <div><div className="kicker rv">(Spaces &amp; Applications)</div><h2 className="h2 rv">Where Alveero<br />fits in.</h2></div>
+            <p className="side rv">See how our aluminium and glass systems work in real rooms — living rooms and bedrooms, offices, staircases, entrances and verandahs. Find your space, then the system that suits it.</p>
           </div>
           <div className="spaces">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <figure key={i} className="sp rv">
-                <Slot k={`space_${i}`} alt={`Selected space ${i}`} cls="sp-media" label={`Selected space ${String(i).padStart(2, "0")}`} fit="contain" />
-                <figcaption className="cap"><span>Selected space {String(i).padStart(2, "0")}</span><span>Details to follow</span></figcaption>
+            {SPACES.map((s, i) => (
+              <figure key={s.k} className="sp rv">
+                <Slot k={s.k} alt={`${s.title} — ${s.system}`} cls="sp-media" label={s.title} fit="contain"
+                  sizes={i === 0 || i === 3 || i === 5 ? "(max-width: 600px) 100vw, 66vw" : "(max-width: 600px) 50vw, 42vw"} />
+                <figcaption className="cap"><span>{s.title}</span><span>{s.system}</span></figcaption>
               </figure>
             ))}
           </div>
@@ -97,22 +109,10 @@ export default function Home() {
 
         <section className="sec wrap" id="finishes">
           <div className="sec-head">
-            <div><div className="kicker rv">(Glass &amp; finishes)</div><h2 className="h2 rv">Choose the glass,<br />then the finish.</h2></div>
-            <p className="side rv">Glass types as listed in our product information. Thickness ranges are on every product page.</p>
+            <div><div className="kicker rv">(Glass guide)</div><h2 className="h2 rv">Choose the glass,<br />then the finish.</h2></div>
+            <p className="side rv">Four glass types, explained simply. Compare safety, sound, heat and light at a glance — and see which rooms each one suits best.</p>
           </div>
-          <div className="gf">
-            <div className="tile rv"><h3 className="h3">Glass types</h3>
-              <ul className="glass-list">{GLASS_TYPES.map(([n, d]) => (<li key={n}><b>{n}</b><span>{d}</span></li>))}</ul>
-            </div>
-            <div className="tile rv d1" style={{ background: "var(--soft2)" }}><h3 className="h3">Finishes &amp; colours</h3>
-              {FINISHES.length ? (
-                <ul className="swatches">{FINISHES.map(([n, v]) => (<li key={n}><i style={{ background: v }} />{n}</li>))}</ul>
-              ) : (
-                <p className="muted">Finishes and colour options are shared on request — tell us what you have in mind and we will confirm what is available for your system.</p>
-              )}
-              <Link className="btn" href="/contact/"><span className="pill">Ask about finishes</span><span className="circ"><Arrow /></span></Link>
-            </div>
-          </div>
+          <GlassGuide />
         </section>
 
         <section className="sec wrap" id="why">

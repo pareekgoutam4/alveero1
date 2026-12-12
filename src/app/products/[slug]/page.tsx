@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Media from "@/components/Media";
 import JsonLd from "@/components/JsonLd";
-import CtaBand from "@/components/CtaBand";
 import Crumbs from "@/components/Crumbs";
 import { ProductGrid } from "@/components/ProductCard";
 import { Arrow, Back } from "@/components/Icons";
 import { SITE } from "@/lib/content";
+import InquiryForm from "@/components/InquiryForm";
+import { QuoteButton } from "@/components/FloatingActions";
 import { CAT, PRODUCTS, bySlug, highlights, related } from "@/lib/products";
 
 export const dynamicParams = false;
@@ -43,7 +44,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const n = PRODUCTS.length;
   const k = PRODUCTS.indexOf(p);
   const prv = PRODUCTS[(k - 1 + n) % n], nxt = PRODUCTS[(k + 1) % n];
-  const enquire = `/contact/?product=${p.slug}`;
+  const inquire = `/contact/?product=${cat.slug}#quote`;
   return (
     <>
       <JsonLd data={{
@@ -69,12 +70,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="pp-meta">
             {p.code && <span className="chip c">{p.code}</span>}<span className="chip">{cat.name}</span>
-            <Link className="btn" href={enquire}><span className="pill">Enquire about {p.name}</span><span className="circ"><Arrow /></span></Link>
+            <QuoteButton label={`Get a quote for ${p.name}`} product={cat.slug} />
           </div>
         </section>
         <section className="wrap">
           <figure className="pp-fig">
-            <Media cands={p.images.main} alt={`${p.name} — ${p.caption}`} cls="pp-media" tone="stone" frame="grid" label={`${p.name} · main image`} fit="contain" eager />
+            <Media cands={p.images.main} alt={`${p.name} — ${p.caption}`} cls="pp-media" tone="stone" frame="grid" label={`${p.name} · main image`} fit="contain" eager sizes="100vw" />
             <figcaption>{p.caption}</figcaption>
           </figure>
           <div className="glance">{highlights(p).map(([a, b]) => (<div key={a}><b>{b}</b><span>{a}</span></div>))}</div>
@@ -93,14 +94,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <thead><tr><th scope="col">Specification</th><th scope="col">Value</th></tr></thead>
               <tbody>{p.spec.map(([a, b]) => (<tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>))}</tbody>
             </table>
-            <p className="note">Finishes, colours and custom sizes: please enquire — we will confirm what is available for this system.</p>
+            <p className="note">Finishes, colours and custom sizes: send us an inquiry — we will confirm what is available for this system.</p>
           </div>
         </section>
         <section className="wrap pp-profile">
           <div className="kicker">(System detail)</div>
-          <Media cands={p.images.profile} alt={`${p.name} system detail`} cls="prof-media" tone="stone" frame="none" label={`${p.name} · system detail`} fit="contain" />
+          <Media cands={p.images.profile} alt={`${p.name} system detail`} cls="prof-media" tone="stone" frame="none" label={`${p.name} · system detail`} fit="contain" sizes="100vw" />
         </section>
-        <CtaBand title={`Interested in ${p.name}?`} sub="Tell us about your opening." href={enquire} label="Send an enquiry" />
+        <section className="wrap pp-inq" id="inquire" aria-labelledby="pp-inq-h">
+          <div className="csec-side">
+            <div className="kicker">(Inquiry)</div>
+            <h2 className="h2" id="pp-inq-h">Interested in {p.name}?</h2>
+            <p className="muted">Tell us about your opening — sizes, quantity and city. Our team will get back to you with details and pricing.</p>
+            <Link className="ul" href={inquire}>More ways to contact us</Link>
+          </div>
+          <div className="csec-form"><InquiryForm variant="product" defaultProduct={cat.slug} productName={`${p.name}${p.code ? ` (${p.code})` : ""}`} /></div>
+        </section>
         <section className="sec wrap related">
           <div className="sec-head">
             <div><div className="kicker">(Related products)</div><h2 className="h2">You may also<br />like.</h2></div>

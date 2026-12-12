@@ -6,7 +6,8 @@ import { Arrow } from "./Icons";
 export function ProductCard({ p }: { p: Product }) {
   return (
     <Link className="pcard rv" href={`/products/${p.slug}/`}>
-      <Media cands={[`img/catalog/${p.slug}`, p.images.main]} alt={`${p.name} ${p.caption}`} cls="pc-media" tone="stone" frame="grid" label={p.name} fit="contain" />
+      <Media cands={[p.images.card, p.images.main]} alt={`${p.name} ${p.caption}`} cls="pc-media" tone="stone" frame="grid" label={p.name} fit="contain"
+        sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 34vw" />
       <div className="pc-body">
         <div className="pc-top"><h3>{p.name}</h3>{p.code && <span className="code">{p.code}</span>}</div>
         <p>{p.tagline}</p>

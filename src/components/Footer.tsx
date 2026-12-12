@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CATEGORIES, SITE } from "@/lib/content";
+import { CONTACT, whatsappUrl } from "@/lib/site-config";
 
 export default function Footer() {
   return (
@@ -21,19 +22,20 @@ export default function Footer() {
           <div>
             <h4>Explore</h4>
             <ul>
-              <li><Link href="/#about">About</Link></li>
-              <li><Link href="/#spaces">Selected spaces</Link></li>
-              <li><Link href="/#finishes">Glass &amp; finishes</Link></li>
+              <li><Link href="/about/">About Alveero</Link></li>
+              <li><Link href="/#spaces">Spaces &amp; applications</Link></li>
+              <li><Link href="/#finishes">Glass guide</Link></li>
               <li><Link href="/#why">Why Alveero</Link></li>
             </ul>
           </div>
           <div>
-            <h4>Contact{SITE.contactIsPlaceholder && <> <span className="ph-note">placeholder</span></>}</h4>
+            <h4>Contact</h4>
             <ul>
-              <li><a href={`tel:${SITE.phone.replace(/ /g, "")}`}>{SITE.phone}</a></li>
-              <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-              <li>{SITE.address}</li>
-              <li><Link href="/contact/">Enquiry form</Link></li>
+              <li><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></li>
+              <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+              <li><a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">{CONTACT.address}</a></li>
+              <li><Link href="/contact/">Inquiry &amp; free quote</Link></li>
             </ul>
           </div>
         </div>
