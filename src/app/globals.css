@@ -79,8 +79,8 @@ section{position:relative}
   /* open: links sit ABOVE the bar so the bar itself never jumps */
   .nav.open{background:#101010;border-radius:26px;padding:10px 4px 4px 18px}
   .nav.open .links{display:flex;flex-direction:column;width:100%;order:-1;padding:0 14px 8px 0;margin-bottom:4px}
-  .nav.open .links a{font-size:20px;letter-spacing:-.02em;padding:0 8px;min-height:52px;display:flex;align-items:center;border-radius:12px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0}
-  .nav.open .links a:last-child{border-bottom:0}
+  .nav.open .links a{font-size:20px;letter-spacing:-.02em;padding:0 8px;min-height:52px;display:flex;align-items:center;border-radius:12px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;margin-left:10px;}
+  .nav.open .links a:last-child{border-bottom:0;margin-left:10px;}
   .nav.open .links a[aria-current="page"]{color:var(--grey-l);background:none}
   .nav-scrim{display:block;position:fixed;inset:0;z-index:49;background:rgba(5,5,5,.5);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
   .nav-scrim.open{opacity:1;visibility:visible}
