@@ -169,7 +169,10 @@ section.cta{margin-top:clamp(100px,12vw,190px);position:relative;color:#fff;over
 /* ---------- footer ---------- */
 footer{background:var(--night);color:#fff;padding:clamp(70px,8vw,110px) 0 calc(120px + env(safe-area-inset-bottom,0px))}
 .ft{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:var(--pad)}
-.ft .wm{font-weight:200;letter-spacing:.16em;font-size:clamp(40px,5vw,76px);line-height:.9}
+.ft .wm{display:block;width:min(240px,100%)}
+.nav .brand img,.ft .wm img{display:block;object-fit:cover;filter:brightness(0) invert(1)}
+.nav .brand img{width:96px;height:52px}
+.ft .wm img{width:100%;height:auto;aspect-ratio:24/13}
 .ft .note{color:rgba(255,255,255,.5);font-size:14px;margin-top:20px;max-width:32ch}
 .ft h4{font-weight:400;font-size:13px;color:rgba(255,255,255,.45);margin-bottom:16px}
 .ft ul{list-style:none;display:grid;gap:10px;font-size:15px}
@@ -876,7 +879,7 @@ footer{padding-top:clamp(52px,5.6vw,76px)}
     top:0;bottom:auto;left:0;right:0;transform:none;width:100%;max-width:none;
     height:calc(60px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0 20px;
     border-radius:0;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:8px;
-    background:#fff;color:#111010;border:0;border-bottom:1px solid rgba(17,16,16,.1);
+    background:#111010;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.12);
     box-shadow:0 1px 0 rgba(17,16,16,.02),0 6px 20px rgba(0,0,0,.04);
   }
   .nav .brand{color:#111010;font-size:13px;letter-spacing:.3em;margin:0}
@@ -894,7 +897,7 @@ footer{padding-top:clamp(52px,5.6vw,76px)}
   .nav.open .links>a,.nav .dd-btn{
     font-size:26px;font-weight:400;letter-spacing:-.03em;color:#111010!important;background:none!important;
     min-height:64px;padding:0 2px!important;display:flex;align-items:center;justify-content:space-between;
-    border-radius:0!important;border-bottom:1px solid rgba(17,16,16,.1);
+    border-radius:0!important;border-bottom:1px solid rgba(17,16,16,.1); margin-left:10px;
   }
   .nav.open .links>a[aria-current="page"]{color:#6b6b6b!important}
   .nav .dd-btn{width:100%;font-size:26px!important;min-height:64px}

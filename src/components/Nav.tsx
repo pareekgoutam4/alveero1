@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -105,7 +106,9 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
     <>
       <div className={`nav-scrim${open ? " open" : ""}`} onClick={closeAll} aria-hidden="true" />
       <nav className={`nav${open ? " open" : ""}`} aria-label="Main">
-        <Link className="brand" href="/" onClick={closeAll}>ALVEERO</Link>
+        <Link className="brand" href="/" onClick={closeAll}>
+          <Image src="/img/alveero-mark.png" unoptimized alt="Alveero" width={96} height={52} priority />
+        </Link>
         <div className="links" id="menu">
           <div className={`has-dd${dd ? " dd-open" : ""}`} ref={wrap} onMouseEnter={enter} onMouseLeave={leave} onBlur={onBlur}>
             <button ref={btn} type="button" className={`dd-btn${sectionActive ? " on" : ""}`} aria-expanded={dd} aria-controls="products-menu" aria-haspopup="true"

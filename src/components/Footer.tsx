@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { CATEGORIES, SITE } from "@/lib/content";
 import { CONTACT, whatsappUrl } from "@/lib/site-config";
 
@@ -8,9 +9,10 @@ export default function Footer() {
       <div className="wrap">
         <div className="ft">
           <div>
-            <div className="wm">ALVEERO</div>
+            <Link href="/" className="wm">
+              <Image src="/img/alveero-mark.png" unoptimized alt="Alveero" width={240} height={130} />
+            </Link>
             <p className="note">Architectural aluminium systems. {SITE.tagline}</p>
-            <p className="note" style={{ marginTop: 8 }}>Wordmark is a placeholder until the final logo arrives.</p>
           </div>
           <div>
             <h4>Products</h4>
