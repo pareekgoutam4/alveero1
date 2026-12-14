@@ -107,7 +107,7 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
       <div className={`nav-scrim${open ? " open" : ""}`} onClick={closeAll} aria-hidden="true" />
       <nav className={`nav${open ? " open" : ""}`} aria-label="Main">
         <Link className="brand" href="/" onClick={closeAll}>
-          <Image src="/img/alveero-mark.png" unoptimized alt="Alveero" width={96} height={52} priority />
+          <Image className="brand-logo" src="/img/alveero-mark.png" unoptimized alt="Alveero" width={126} height={21} priority />
         </Link>
         <div className="links" id="menu">
           <div className={`has-dd${dd ? " dd-open" : ""}`} ref={wrap} onMouseEnter={enter} onMouseLeave={leave} onBlur={onBlur}>

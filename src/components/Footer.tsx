@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="ft">
           <div>
             <Link href="/" className="wm">
-              <Image src="/img/alveero-mark.png" unoptimized alt="Alveero" width={240} height={130} />
+              <Image className="brand-logo" src="/img/alveero-mark.png" unoptimized alt="Alveero" width={264} height={44} />
             </Link>
             <p className="note">Architectural aluminium systems. {SITE.tagline}</p>
           </div>
