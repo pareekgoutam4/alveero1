@@ -40,7 +40,7 @@ export default function Home() {
             <div className="media ph hero-media" role="img" aria-label="Hero image, put image here"><span className="slot">Put image here</span></div>
           )}
           <div className="inner">
-            <h1 className="wordmark hero-logo"><Image className="hero-lockup" src="/img/alveero-logo-white.png" alt="Alveero Architectural Aluminium Systems" width={1030} height={243} priority unoptimized /></h1>
+            <h1 className="wordmark hero-logo"><span className="hero-lockup" role="img" aria-label="Alveero Architectural Aluminium Systems" /></h1>
             <p className="tag">{SITE.tagline}</p>
             <p className="sub">Architectural aluminium systems: windows, partitions, sliding &amp; folding systems, shower cubicles, railings and doors.</p>
             <Link className="btn inv hero-btn" href="/products/"><span className="pill">Explore products</span><span className="circ"><Arrow /></span></Link>

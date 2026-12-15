@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { CATEGORIES, SITE } from "@/lib/content";
 import { MailIcon, PhoneIcon, PinIcon } from "@/components/Icons";
 import { CONTACT, whatsappUrl } from "@/lib/site-config";
@@ -11,7 +10,7 @@ export default function Footer() {
         <div className="ft">
           <div>
             <Link href="/" className="wm">
-              <Image className="brand-lockup" src="/img/alveero-logo-white.png" alt="Alveero Architectural Aluminium Systems" width={1030} height={243} unoptimized />
+              <span className="brand-lockup" role="img" aria-label="Alveero Architectural Aluminium Systems" />
             </Link>
             <p className="note">Architectural aluminium systems. {SITE.tagline}</p>
           </div>

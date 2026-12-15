@@ -959,7 +959,13 @@ footer .ci{opacity:.7}
 
 /* ---------- final revisions pass 2 (15 Dec 2026) ---------- */
 /* client logo lockup (bronze triangle + ALVEERO), replacing the old white wordmark crop */
-.brand-lockup{display:block;width:auto;height:34px;flex:none}
+/* Show the artwork within the supplied square PNG using its white lettering as a mask. */
+.brand-lockup,.hero-lockup{
+  display:block;aspect-ratio:1030/246;background:#fff;
+  mask:url("/img/alveero-original.png") 52.23% 47.52% / 121.748% auto no-repeat;
+  mask-mode:luminance;
+}
+.brand-lockup{width:auto;height:34px;flex:none}
 .nav .brand{width:auto;gap:0}
 .ft .wm{display:block;width:auto}
 .ft .wm .brand-lockup{height:auto;width:min(320px,100%)}
@@ -971,13 +977,22 @@ footer .ci{opacity:.7}
 
 /* ---------- logo pass (Karma: use the white logo exactly as given) ---------- */
 @media (min-width:681px){
-  .nav{padding:7px 7px 7px 21px;gap:clamp(8px,1.2vw,16px)}
+  .nav{
+    left:0;right:0;margin-inline:auto;transform:none;width:max-content;
+    max-width:calc(100% - 28px);padding:7px 7px 7px 21px;gap:clamp(8px,1.2vw,16px)
+  }
   .nav .brand-lockup{height:clamp(32px,4vw,36px)}
   .nav .brand,.nav .nav-cta{margin-inline:0}
   .nav .brand::after{content:"";height:24px;width:1px;background:var(--nav-line);margin-left:clamp(14px,2vw,24px)}
   .nav .links{align-items:center;gap:clamp(2px,.5vw,6px)}
   .nav .links>a,.nav .dd-btn{display:inline-flex;align-items:center;height:40px;padding:0 clamp(8px,1.35vw,14px);line-height:1.2}
-  .nav .nav-cta{padding:0 21px}
+  .nav .nav-cta{flex:none;padding:0 21px}
+}
+@media (min-width:681px) and (max-width:760px){
+  .nav{gap:6px;padding-left:16px}
+  .nav .links{gap:0}
+  .nav .links>a,.nav .dd-btn{padding-inline:7px}
+  .nav .nav-cta{padding-inline:15px}
 }
 @media (max-width:680px){
   .nav .brand-lockup{height:32px}
