@@ -149,7 +149,6 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
           <Link href="/#spaces" onClick={closeAll}>Spaces</Link>
           <Link href="/contact/" aria-current={cur("/contact")} onClick={closeAll}>Contact</Link>
         </div>
-        <Link className="nav-cta" href="/contact/" onClick={closeAll}>Inquiry</Link>
         <button className="burger" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu"
           onClick={() => { setOpen((o) => !o); setDd(false); }}>
           <i />
