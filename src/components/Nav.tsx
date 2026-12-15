@@ -148,7 +148,6 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
           </div>
           <Link href="/about/" aria-current={cur("/about")} onClick={closeAll}>About</Link>
           <Link href="/#spaces" onClick={closeAll}>Spaces</Link>
-          <Link href="/#why" onClick={closeAll}>Why Alveero</Link>
           <Link href="/contact/" aria-current={cur("/contact")} onClick={closeAll}>Contact</Link>
         </div>
         <Link className="nav-cta" href="/contact/" onClick={closeAll}>Inquiry</Link>

@@ -970,10 +970,17 @@ footer .ci{opacity:.7}
 .gx-fig{background:var(--diagram-bg)}
 
 /* ---------- logo pass (Karma: use the white logo exactly as given) ---------- */
-.brand-lockup{display:block;width:auto;height:46px;flex:none}
-@media (min-width:681px){ .nav{padding-top:8px;padding-bottom:8px} }
+@media (min-width:681px){
+  .nav{padding:7px 7px 7px 21px;gap:clamp(8px,1.2vw,16px)}
+  .nav .brand-lockup{height:clamp(32px,4vw,36px)}
+  .nav .brand,.nav .nav-cta{margin-inline:0}
+  .nav .brand::after{content:"";height:24px;width:1px;background:var(--nav-line);margin-left:clamp(14px,2vw,24px)}
+  .nav .links{align-items:center;gap:clamp(2px,.5vw,6px)}
+  .nav .links>a,.nav .dd-btn{display:inline-flex;align-items:center;height:40px;padding:0 clamp(8px,1.35vw,14px);line-height:1.2}
+  .nav .nav-cta{padding:0 21px}
+}
 @media (max-width:680px){
-  .brand-lockup{height:36px}
+  .nav .brand-lockup{height:32px}
   .nav,.nav.open{height:calc(68px + env(safe-area-inset-top,0px))}
   .nav .links{top:calc(68px + env(safe-area-inset-top,0px));height:calc(100dvh - 68px - env(safe-area-inset-top,0px))}
   main:not(.home){padding-top:calc(68px + env(safe-area-inset-top,0px))}
