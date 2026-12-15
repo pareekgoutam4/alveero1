@@ -1,3 +1,4 @@
+import CollectionGallery from "@/components/CollectionGallery";
 import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
@@ -36,7 +37,12 @@ export default function ProductsPage() {
                   <div><h2 className="h2"><Link href={`/collections/${c.slug}/`}>{c.name}</Link></h2></div>
                   {c.line && <p className="muted">{c.line}</p>}
                 </div>
-                {items.length ? <ProductGrid items={items} /> : <p className="muted"><Link className="ul" href={`/collections/${c.slug}/`}>View {c.name}</Link></p>}
+                {items.length ? <ProductGrid items={items} /> : (
+                  <>
+                    <CollectionGallery category={c} productGrid />
+                    <p className="muted"><Link className="ul" href={`/collections/${c.slug}/`}>View {c.name}</Link></p>
+                  </>
+                )}
               </section>
             );
           })}

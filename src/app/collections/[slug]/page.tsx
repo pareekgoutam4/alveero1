@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Slot } from "@/components/Media";
+import CollectionGallery from "@/components/CollectionGallery";
 import JsonLd from "@/components/JsonLd";
 import CtaBand from "@/components/CtaBand";
 import Crumbs from "@/components/Crumbs";
@@ -81,15 +81,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
               </div>
             </div>
           )}
-          {c.gallery && (
-            <>
-              <div className="gal">
-                {Array.from({ length: c.gallery }, (_, n) => n + 1).map((n) => (
-                  <div className="rv" key={n}><Slot k={`${c.slug}_${n}`} alt={`${c.name} image ${n}`} cls="gal-media" tone="stone" frame="grid" label={`${c.name} image ${n} (full page)`} fit="contain" /></div>
-                ))}
-              </div>
-            </>
-          )}
+          <CollectionGallery category={c} />
         </section>
         <CtaBand title="Not sure which system fits?" sub="Tell us about your space." />
         <nav className="wrap pn" aria-label="Collection navigation">
