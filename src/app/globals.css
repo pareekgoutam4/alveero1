@@ -949,8 +949,8 @@ footer .ci{opacity:.7}
 /* client logo lockup (bronze triangle + ALVEERO), replacing the old white wordmark crop */
 /* Show the artwork within the supplied square PNG using its white lettering as a mask. */
 .brand-lockup,.hero-lockup{
-  display:block;aspect-ratio:1030/246;background:#fff;
-  mask:url("/img/alveero-original.png") 52.23% 47.52% / 121.748% auto no-repeat;
+  display:block;aspect-ratio:1066/246;background:#fff;
+  mask:url("/img/alveero-tm.png") 62.766% 47.52% / 117.636% auto no-repeat;
   mask-mode:luminance;
 }
 .brand-lockup{width:auto;height:34px;flex:none}
