@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CATEGORIES, SITE } from "@/lib/content";
+import { MailIcon, PhoneIcon, PinIcon } from "@/components/Icons";
 import { CONTACT, whatsappUrl } from "@/lib/site-config";
 
 export default function Footer() {
@@ -10,7 +11,7 @@ export default function Footer() {
         <div className="ft">
           <div>
             <Link href="/" className="wm">
-              <Image className="brand-logo" src="/img/alveero-mark.png" unoptimized alt="Alveero" width={264} height={44} />
+              <Image className="brand-lockup" src="/img/alveero-logo-white.png" alt="Alveero Architectural Aluminium Systems" width={1030} height={243} unoptimized />
             </Link>
             <p className="note">Architectural aluminium systems. {SITE.tagline}</p>
           </div>
@@ -33,10 +34,10 @@ export default function Footer() {
           <div>
             <h4>Contact</h4>
             <ul>
-              <li><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></li>
+              <li><a className="ci-line" href={CONTACT.phoneHref}><PhoneIcon />{CONTACT.phoneDisplay}</a></li>
               <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-              <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-              <li><a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">{CONTACT.address}</a></li>
+              <li><a className="ci-line" href={`mailto:${CONTACT.email}`}><MailIcon />{CONTACT.email}</a></li>
+              <li className="ci-line"><PinIcon /><span>{CONTACT.serviceArea}</span></li>
               <li><Link href="/contact/">Inquiry &amp; free quote</Link></li>
             </ul>
           </div>

@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 }); }
 
-  // honeypot: bots fill the hidden "website" field — pretend success, store nothing
+  // honeypot: bots fill the hidden "website" field, pretend success, store nothing
   if (clip(body.website)) return NextResponse.json({ ok: true, ref: "ALV-OK" });
 
   const formType = (FORM_TYPES as string[]).includes(clip(body.formType)) ? (clip(body.formType) as FormType) : "General Inquiry";
@@ -55,7 +55,7 @@ export async function POST(req: Request) {
   if (!city) errors.push("city");
   if (!CUSTOMER_TYPES.includes(customerType)) errors.push("customer type");
   if (productCat && !PRODUCT_OPTIONS.some((o) => o.label === productCat)) errors.push("product");
-  if (formType === "Showroom Visit" && !clip(body.preferredDate, 20)) errors.push("preferred date");
+  if (formType === "Experience Center Visit" && !clip(body.preferredDate, 20)) errors.push("preferred date");
   if (errors.length) return NextResponse.json({ ok: false, error: `Please check: ${errors.join(", ")}.` }, { status: 422 });
 
   const { stamp, ymd } = istNow();
@@ -89,9 +89,9 @@ export async function POST(req: Request) {
     const dir = path.join(process.cwd(), ".leads");
     await mkdir(dir, { recursive: true });
     await appendFile(path.join(dir, "leads.jsonl"), JSON.stringify(lead) + "\n", "utf8");
-    console.info(`[leads] GOOGLE_SHEETS_WEBHOOK_URL not set — saved ${lead.ref} to .leads/leads.jsonl`);
+    console.info(`[leads] GOOGLE_SHEETS_WEBHOOK_URL not set, saved ${lead.ref} to .leads/leads.jsonl`);
     return NextResponse.json({ ok: true, ref: lead.ref, stored: "local" });
   }
-  console.error("[leads] GOOGLE_SHEETS_WEBHOOK_URL is not set — lead not stored", lead);
+  console.error("[leads] GOOGLE_SHEETS_WEBHOOK_URL is not set, lead not stored", lead);
   return NextResponse.json({ ok: false, error: "Online form is being set up." }, { status: 503 });
 }

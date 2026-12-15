@@ -8,7 +8,7 @@ import { Arrow } from "@/components/Icons";
 import { findImage } from "@/lib/images";
 import { CATEGORIES, IMAGES, SITE } from "@/lib/content";
 
-// Spaces & Applications — labels match what each photo shows
+// Spaces & Applications, labels match what each photo shows
 const SPACES: { k: string; title: string; system: string }[] = [
   { k: "space_1", title: "Living Room", system: "Floor-to-ceiling sliding glass to the garden" },
   { k: "space_2", title: "Bedroom", system: "Slim sliding windows" },
@@ -20,7 +20,7 @@ const SPACES: { k: string; title: string; system: string }[] = [
 
 export const metadata = {
   alternates: { canonical: "/" },
-  openGraph: { url: "/", type: "website", siteName: "Alveero", title: "Alveero — Architectural Aluminium Windows, Partitions & Shower Systems" },
+  openGraph: { url: "/", type: "website", siteName: "Alveero", title: "Alveero | Architectural Aluminium Windows, Partitions & Shower Systems" },
 };
 
 
@@ -34,15 +34,15 @@ export default function Home() {
         <section className="hero" id="top">
           {hero ? (
             <div className="media has-img hero-media" data-tone="dark">
-              <Image className="fg" src={hero.src} alt="Interior with an Alveero aluminium and glass system" fill priority sizes="100vw" />
+              <Image className="fg" src={hero.src} alt="Interior with an Alveero aluminium system" fill priority sizes="100vw" />
             </div>
           ) : (
-            <div className="media ph hero-media" role="img" aria-label="Hero image — put image here"><span className="slot">Put image here</span></div>
+            <div className="media ph hero-media" role="img" aria-label="Hero image, put image here"><span className="slot">Put image here</span></div>
           )}
           <div className="inner">
-            <h1 className="wordmark"><Image className="brand-logo" src="/img/alveero-mark.png" unoptimized alt="Alveero" width={816} height={136} priority /></h1>
+            <h1 className="wordmark hero-logo"><Image className="hero-lockup" src="/img/alveero-logo-white.png" alt="Alveero Architectural Aluminium Systems" width={1030} height={243} priority unoptimized /></h1>
             <p className="tag">{SITE.tagline}</p>
-            <p className="sub">Architectural aluminium systems — windows, partitions, sliding &amp; folding systems, shower cubicles, railings and doors.</p>
+            <p className="sub">Architectural aluminium systems: windows, partitions, sliding &amp; folding systems, shower cubicles, railings and doors.</p>
             <Link className="btn inv hero-btn" href="/products/"><span className="pill">Explore products</span><span className="circ"><Arrow /></span></Link>
           </div>
           <div className="meta">
@@ -52,11 +52,10 @@ export default function Home() {
         </section>
 
         <section className="manifesto wrap" id="about">
-          <div className="kicker rv">(About Alveero)</div>
-          <div className="mf-top" style={{ marginTop: 28 }}>
+          <div className="mf-top">
             <h2 className="mf-statement rv">Every space has a story. <span>Every frame shapes it.</span></h2>
             <div className="mf-copy rv d2">
-              <p>Alveero is a Surat-based brand of architectural aluminium windows, partitions, sliding and folding systems and shower cubicles — designed so the frame steps back and the light, the view and the space take the lead.</p>
+              <p>Alveero is an architectural aluminium brand serving clients across India, with windows, partitions, sliding and folding systems and shower cubicles, designed so the frame steps back and the light, the view and the space take the lead.</p>
               <p>We believe the beauty of a space lies not only in what we see, but in how it makes us feel.</p>
               <Link className="btn" href="/about/"><span className="pill">More about Alveero</span><span className="circ"><Arrow /></span></Link>
             </div>
@@ -64,19 +63,19 @@ export default function Home() {
           <div className="mf-imgs">
             <figure className="mf-fig rv">
               <Slot k="about_a" alt="Living room with full-height glass overlooking a garden" cls="a" label="about A" sizes="(max-width: 600px) 100vw, 50vw" />
-              <figcaption><span className="n">(01)</span><p><b>A window is more than a frame.</b> Full-height sliding glass turns the garden into part of the living room.</p></figcaption>
+              <figcaption><p><b>A window is more than a frame.</b> Full-height sliding glass turns the garden into part of the living room.</p></figcaption>
             </figure>
             <figure className="mf-fig rv d1">
               <Slot k="about_b" alt="Dining room with a ribbed glass partition" cls="b" label="about B" sizes="(max-width: 600px) 100vw, 50vw" />
-              <figcaption><span className="n">(02)</span><p><b>A partition is more than a boundary.</b> Slim-framed glass separates dining from living while the light still flows through.</p></figcaption>
+              <figcaption><p><b>A partition is more than a boundary.</b> Slim-framed glass separates dining from living while the light still flows through.</p></figcaption>
             </figure>
           </div>
         </section>
 
         <section className="sec wrap" id="collections">
           <div className="sec-head">
-            <div><div className="kicker rv">(Collections)</div><h2 className="h2 rv">Our collections,<br />one quiet language.</h2></div>
-            <p className="side rv">Aluminium systems that blend elegance with everyday function — bringing light, openness and character into the spaces we live in.</p>
+            <div><h2 className="h2 rv">Our collections,<br />one quiet language.</h2></div>
+            <p className="side rv">Aluminium systems that blend elegance with everyday function, bringing light, openness and character into the spaces we live in.</p>
           </div>
           <div className="coll">
             {CATEGORIES.map((c) => (
@@ -93,13 +92,13 @@ export default function Home() {
 
         <section className="sec wrap" id="spaces">
           <div className="sec-head">
-            <div><div className="kicker rv">(Spaces &amp; Applications)</div><h2 className="h2 rv">Where Alveero<br />fits in.</h2></div>
-            <p className="side rv">See how our aluminium and glass systems work in real rooms — living rooms and bedrooms, offices, staircases, entrances and verandahs. Find your space, then the system that suits it.</p>
+            <div><h2 className="h2 rv">Where Alveero<br />fits in.</h2></div>
+            <p className="side rv">See how our aluminium systems work in real rooms: living rooms and bedrooms, offices, staircases, entrances and verandahs. Find your space, then the system that suits it.</p>
           </div>
           <div className="spaces">
             {SPACES.map((s, i) => (
               <figure key={s.k} className="sp rv">
-                <Slot k={s.k} alt={`${s.title} — ${s.system}`} cls="sp-media" label={s.title} fit="contain"
+                <Slot k={s.k} alt={`${s.title}: ${s.system}`} cls="sp-media" label={s.title} fit="contain"
                   sizes={i === 0 || i === 3 || i === 5 ? "(max-width: 600px) 100vw, 66vw" : "(max-width: 600px) 50vw, 42vw"} />
                 <figcaption className="cap"><span>{s.title}</span><span>{s.system}</span></figcaption>
               </figure>
@@ -109,14 +108,14 @@ export default function Home() {
 
         <section className="sec wrap" id="finishes">
           <div className="sec-head">
-            <div><div className="kicker rv">(Glass guide)</div><h2 className="h2 rv">Choose the glass,<br />then the finish.</h2></div>
-            <p className="side rv">Four glass types, explained simply. Compare safety, sound, heat and light at a glance — and see which rooms each one suits best.</p>
+            <div><h2 className="h2 rv">Choose the glass,<br />then the finish.</h2></div>
+            <p className="side rv">Four glass types, explained simply. Compare safety, sound, heat and light at a glance, and see which rooms each one suits best.</p>
           </div>
           <GlassGuide />
         </section>
 
         <section className="sec wrap" id="why">
-          <div className="sec-head"><div><div className="kicker rv">(Why Alveero)</div><h2 className="h2 rv">More than<br />a frame.</h2></div></div>
+          <div className="sec-head"><div><h2 className="h2 rv">More than<br />a frame.</h2></div></div>
           <div className="why">
             <div className="why-row rv">
               <div className="why-txt"><span className="num">01</span><div><h3 className="h3">Slim by design</h3><p>Profiles that step back, so the glass, the light and the view take the lead in every room.</p></div></div>
@@ -127,7 +126,7 @@ export default function Home() {
               <Slot k="why_2" alt="One considered range" cls="why-media" fit="contain" label="Why Alveero 02" />
             </div>
             <div className="why-row rv">
-              <div className="why-txt"><span className="num">03</span><div><h3 className="h3">Made for how it feels</h3><p>Every system is chosen for how a space feels to live in — open, calm and full of light — not only how it looks.</p></div></div>
+              <div className="why-txt"><span className="num">03</span><div><h3 className="h3">Made for how it feels</h3><p>Every system is chosen for how a space feels to live in, open, calm and full of light, not only how it looks.</p></div></div>
               <Slot k="why_3" alt="Made for how it feels" cls="why-media" fit="contain" label="Why Alveero 03" />
             </div>
           </div>

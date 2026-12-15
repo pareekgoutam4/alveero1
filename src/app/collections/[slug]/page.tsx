@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const slug = (await params).slug;
   const c = CATEGORIES.find((x) => x.slug === slug);
   if (!c) return {};
-  const title = `${c.name} — Alveero`;
+  const title = `${c.name} | Alveero`;
   const description = c.intro.slice(0, 290);
   const url = `/collections/${c.slug}/`;
   return { title, description, alternates: { canonical: url }, openGraph: { type: "website", siteName: "Alveero", title, description, url } };
@@ -43,17 +43,16 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <main id="main">
         <Crumbs items={[["Products", "/products/"], [c.name, null]]} />
         <section className="wrap cat-head">
-          <div><div className="kicker">(Collection {String(c.num).padStart(2, "0")})</div><h1 className="display">{c.name}</h1></div>
+          <div><h1 className="display">{c.name}</h1></div>
           <div>
             <p className="cat-intro">{c.intro}</p>
-            <div className="legend"><span className="chip c">{items.length ? `${items.length} systems` : "Coming soon"}</span><span className="chip">{c.line}</span></div>
+            <div className="legend"><span className="chip c">{items.length ? `${items.length} systems` : "Coming soon"}</span>{c.line && <span className="chip">{c.line}</span>}</div>
           </div>
         </section>
         <section className="wrap cat-body">
           {items.length > 0 && <ProductGrid items={items} />}
           {c.slug === "sliding-windows" && (
             <div className="cmp">
-              <div className="kicker">(Compare)</div>
               <h2 className="h2">Series at a glance.</h2>
               <div className="table-wrap" tabIndex={0} role="region" aria-label="Sliding window series comparison table (scrolls sideways on small screens)">
                 <table className="series">
@@ -71,7 +70,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
               </div>
               <div className="depth">
                 <div className="hd">
-                  <div><div className="kicker">(Opening height)</div><h3 className="h3" style={{ marginTop: 12 }}>Maximum height by series</h3></div>
+                  <div><h3 className="h3">Maximum height by series</h3></div>
                   <p className="muted small" style={{ maxWidth: "34ch" }}>Maximum heights in mm, from the product specification.</p>
                 </div>
                 <div className="bars">
@@ -89,7 +88,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                   <div className="rv" key={n}><Slot k={`${c.slug}_${n}`} alt={`${c.name} image ${n}`} cls="gal-media" tone="stone" frame="grid" label={`${c.name} image ${n} (full page)`} fit="contain" /></div>
                 ))}
               </div>
-              <p className="muted soon-note">Specifications and product names for this range will be added here.</p>
             </>
           )}
         </section>

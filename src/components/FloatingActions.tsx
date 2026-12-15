@@ -5,9 +5,15 @@ import InquiryForm from "./InquiryForm";
 import { whatsappUrl } from "@/lib/site-config";
 
 export const QUOTE_EVENT = "alveero:open-quote";
+export const VISIT_EVENT = "alveero:open-visit";
+type ModalKind = "quote" | "visit";
 /** Open the Free Quote pop-up from anywhere (optionally with a pre-selected category). */
 export function openQuote(product?: string) {
   window.dispatchEvent(new CustomEvent(QUOTE_EVENT, { detail: { product } }));
+}
+/** Open the Plan a Visit pop-up (Experience Center visit request). */
+export function openVisit() {
+  window.dispatchEvent(new CustomEvent(VISIT_EVENT));
 }
 
 export function WhatsAppIcon() {
@@ -20,22 +26,25 @@ export function WhatsAppIcon() {
 
 export default function FloatingActions() {
   const [open, setOpen] = useState(false);
+  const [kind, setKind] = useState<ModalKind>("quote");
   const [product, setProduct] = useState("");
   const [k, setK] = useState(0); // fresh form each time it opens
   const dialog = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
 
-  const show = useCallback((p?: string) => {
+  const show = useCallback((p?: string, knd: ModalKind = "quote") => {
     lastFocus.current = document.activeElement as HTMLElement | null;
-    setProduct(p ?? ""); setK((n) => n + 1); setOpen(true);
+    setKind(knd); setProduct(p ?? ""); setK((n) => n + 1); setOpen(true);
   }, []);
   const close = useCallback(() => { setOpen(false); setTimeout(() => lastFocus.current?.focus(), 0); }, []);
 
   useEffect(() => {
-    const on = (e: Event) => show((e as CustomEvent<{ product?: string }>).detail?.product);
+    const on = (e: Event) => show((e as CustomEvent<{ product?: string }>).detail?.product, "quote");
+    const onVisit = () => show("", "visit");
     window.addEventListener(QUOTE_EVENT, on);
-    return () => window.removeEventListener(QUOTE_EVENT, on);
+    window.addEventListener(VISIT_EVENT, onVisit);
+    return () => { window.removeEventListener(QUOTE_EVENT, on); window.removeEventListener(VISIT_EVENT, onVisit); };
   }, [show]);
 
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -60,7 +69,7 @@ export default function FloatingActions() {
   return (
     <>
       <div className="fab" aria-label="Quick contact">
-        <button type="button" className="fab-quote" onClick={() => show()} aria-haspopup="dialog">
+        <button type="button" className="fab-quote" onClick={() => show("", "quote")} aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20V3.5Z" /><path d="M14 3.5v4h4M10 12h5M10 15.5h5" /></svg>
           <span><span className="fab-long">Get a </span>Free Quote</span>
         </button>
@@ -73,15 +82,16 @@ export default function FloatingActions() {
           <div className="qm-box" role="dialog" aria-modal="true" aria-labelledby="qm-title" ref={dialog}>
             <div className="qm-head">
               <div>
-                <div className="kicker">(Free quote)</div>
-                <h2 id="qm-title" className="h3">Get a free quote</h2>
-                <p className="muted">Share a few details about your space. Our team will get back to you with options and pricing.</p>
+                <h2 id="qm-title" className="h3">{kind === "visit" ? "Plan a visit" : "Get a free quote"}</h2>
+                <p className="muted">{kind === "visit"
+                  ? "Pick a preferred date and time. Our team will call or WhatsApp you to confirm your Experience Center visit."
+                  : "Share a few details about your space. Our team will get back to you with options and pricing."}</p>
               </div>
-              <button type="button" className="qm-x" onClick={close} aria-label="Close quote form">
+              <button type="button" className="qm-x" onClick={close} aria-label={kind === "visit" ? "Close visit form" : "Close quote form"}>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
               </button>
             </div>
-            <InquiryForm key={k} variant="quote" defaultProduct={product} />
+            <InquiryForm key={`${kind}-${k}`} variant={kind === "visit" ? "visit" : "quote"} defaultProduct={product} />
           </div>
         </div>
       )}
@@ -90,11 +100,20 @@ export default function FloatingActions() {
 }
 
 /** Button that opens the Free Quote pop-up (for use inside server components). */
-export function QuoteButton({ label = "Get a free quote", product, cls = "btn", inv = false }: { label?: string; product?: string; cls?: string; inv?: boolean }) {
+export function QuoteButton({ label = "Get a free quote", product, cls = "btn", inv = false, arrow = true }: { label?: string; product?: string; cls?: string; inv?: boolean; arrow?: boolean }) {
   return (
     <button type="button" className={`${cls}${inv ? " inv" : ""} btn-reset`} onClick={() => openQuote(product)} aria-haspopup="dialog">
       <span className="pill">{label}</span>
-      <span className="circ"><svg className="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" /></svg></span>
+      {arrow && <span className="circ"><svg className="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" /></svg></span>}
+    </button>
+  );
+}
+
+/** Single text button that opens the Plan a Visit pop-up. */
+export function VisitButton({ label = "Plan a visit", cls = "btn" }: { label?: string; cls?: string }) {
+  return (
+    <button type="button" className={`${cls} btn-reset`} onClick={() => openVisit()} aria-haspopup="dialog">
+      <span className="pill">{label}</span>
     </button>
   );
 }

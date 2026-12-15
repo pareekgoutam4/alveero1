@@ -4,10 +4,10 @@ import { CONTACT } from "./site-config";
 export const SITE = {
   name: "Alveero",
   url: "https://alveero1.vercel.app", // change to the final domain before launch (canonical, sitemap)
-  tagline: "Framing the way you feel.",
+  tagline: "Elevating spaces with precision.",
   email: CONTACT.email,
   phone: CONTACT.phoneDisplay,
-  address: CONTACT.address,
+  address: CONTACT.serviceArea,
 };
 
 export type Category = {
@@ -34,14 +34,14 @@ export const CATEGORIES: Category[] = [
     intro: "Shower cubicle systems with slim aluminium frames: PIVOT, a folding cubicle, and CLEAR, a simple sleek enclosure.",
     line: "Folding cubicle · shower cubicle" },
   { slug: "railings", name: "Railings", short: "Railings", num: 5, gallery: 2,
-    intro: "Railing systems from Alveero. Product details, specifications and imagery for this range are being prepared — get in touch to talk about your project.",
-    line: "Details to follow" },
+    intro: "Railing systems from Alveero. Get in touch to talk about your project.",
+    line: "" },
   { slug: "doors", name: "Doors", short: "Doors", num: 6, gallery: 2,
-    intro: "Door systems from Alveero. Product details, specifications and imagery for this range are being prepared — get in touch to talk about your project.",
-    line: "Details to follow" },
+    intro: "Door systems from Alveero. Get in touch to talk about your project.",
+    line: "" },
 ];
 
-export const FINISHES: [string, string][] = []; // [name, "#hex"] — finishes & colour options are [TBC]; empty = "on request" note
+export const FINISHES: [string, string][] = []; // [name, "#hex"], finishes & colour options are [TBC]; empty = "on request" note
 
 // Image slots. Paths are relative to /public. First candidate that exists on disk wins
 // (bare name -> public/img/<name>.<ext>).

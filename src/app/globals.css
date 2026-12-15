@@ -1,15 +1,16 @@
-/* Alveero — website preview. Static, no build step. */
+/* Alveero, website preview. Static, no build step. */
 @font-face{font-family:"Geist";src:url("/fonts/geist-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  /* Alveero palette v7 — BLACK / WHITE / GREY only (no brown, no champagne) */
-  --bg:#ffffff; --soft:#f4f4f4; --soft2:#ececec; --ink:#111010; --ink-rgb:17,16,16; --muted:rgba(17,16,16,.62); --line:rgba(17,16,16,.12);
+  /* Alveero palette v7, BLACK / WHITE / GREY only (no brown, no champagne) */
+  /* final rev (Dec 2026): warm off-white background instead of white. Old values: --bg:#ffffff; --soft:#f4f4f4; --soft2:#ececec; --card-bg:#fff; --field-bg:#fff; --dd-bg:#ffffff */
+  --bg:#EAE2D6; --soft:#DFD5C5; --soft2:#D5C9B6; --ink:#111010; --ink-rgb:17,16,16; --muted:rgba(17,16,16,.62); --line:rgba(17,16,16,.12);
   --accent:#555555; --panel:#0b0b0b; --grey:#8a8a8a; --grey-l:#d4d4d4; --night:#0b0b0b;
   /* semantic roles */
   --btn-bg:var(--ink); --btn-fg:#fff; --btn-hover:#3a3a3a; --on-btn-hover:#fff;
-  --card-bg:#fff; --field-bg:#fff; --badge-bg:var(--ink); --badge-fg:#fff;
-  --nav-bg:rgba(11,11,11,.92); --nav-line:rgba(255,255,255,.16); --nav-open-bg:#0b0b0b; --dd-bg:#ffffff; --nav-hl:rgba(255,255,255,.14);
+  --card-bg:#F2ECE2; --field-bg:#F4EFE7; --badge-bg:var(--ink); --badge-fg:#fff;
+  --nav-bg:rgba(11,11,11,.92); --nav-line:rgba(255,255,255,.16); --nav-open-bg:#0b0b0b; --dd-bg:#F2ECE2; --nav-hl:rgba(255,255,255,.14);
   --ph-bg:var(--soft); --ph-line:rgba(17,16,16,.35); --ph-text:#555555;
-  --hero-bg:var(--panel); --cta-bg:#0b0b0b; --footer-bg:#0b0b0b; --diagram-bg:linear-gradient(180deg,#f4f4f4,#ececec);
+  --hero-bg:var(--panel); --cta-bg:#0b0b0b; --footer-bg:#0b0b0b; --diagram-bg:linear-gradient(180deg,#E6DDCF,#DCD1C0);
   --num:var(--ink); --track:rgba(17,16,16,.08); --focus:var(--ink); --sel-bg:var(--ink); --sel-fg:#fff; --scheme:light;
   --pad:clamp(20px,4vw,64px); --r:14px; --ease:cubic-bezier(.2,.7,.1,1);
   --f:"Geist","Satoshi","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -248,7 +249,7 @@ h1,h2,h3,h4{font-weight:400}
 @media (max-width:820px){.p-hero .count{text-align:left}.p-hero .inner{gap:14px}}
 
 /* =====================================================================
-   v2 — product pages, categories, native scroll
+   v2, product pages, categories, native scroll
    ===================================================================== */
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:200}
 .skip:focus{left:8px}
@@ -259,7 +260,7 @@ h1,h2,h3,h4{font-weight:400}
 .ul{text-decoration:underline;text-underline-offset:3px}
 h1.display{font-size:clamp(48px,9vw,150px)}
 
-/* hero: whole image shown (contained) over a soft blurred copy of itself — never cropped */
+/* hero: whole image shown (contained) over a soft blurred copy of itself, never cropped */
 .hero{height:auto;min-height:max(620px,100vh);min-height:max(620px,100svh)}
 .hero .media{background:#101010}
 .hero .media.has-img{aspect-ratio:auto!important;height:100%}
@@ -480,9 +481,9 @@ main{display:block}
 }
 
 /* =====================================================================
-   v3 — original Alveero palette, one spacing system, empty "Put image here" boxes
+   v3, original Alveero palette, one spacing system, empty "Put image here" boxes
    Palette (unchanged from the original site): white #ffffff, soft #f4f4f4, soft-2 #ececec,
-   original palette (see :root) — neutral-dark alternative via html[data-theme="dark"]
+   original palette (see :root), neutral-dark alternative via html[data-theme="dark"]
    ===================================================================== */
 :root{--gap:clamp(16px,2vw,28px);--sec:clamp(72px,9vw,128px);--rowgap:clamp(32px,4vw,48px)}
 
@@ -560,7 +561,7 @@ footer{background:var(--night)}
 .hero .tag{color:#fff}.hero .sub{color:rgba(255,255,255,.88)}
 
 /* =====================================================================
-   v5 — neutral dark theme (brown removed), 3 Why images, mosaic spaces, full-bleed hero
+   v5, neutral dark theme (brown removed), 3 Why images, mosaic spaces, full-bleed hero
    ===================================================================== */
 html{color-scheme:var(--scheme)}
 ::selection{background:var(--sel-bg);color:var(--sel-fg)}
@@ -632,7 +633,7 @@ footer{background:var(--footer-bg)}
 .nav .nav-cta:hover,.btn.inv:hover .pill,.btn.inv:hover .circ{background:var(--grey-l);color:#111010}
 
 /* =====================================================================
-   v7 — Products mega-menu: white panel (desktop) with balanced columns; black pill / black mobile menu
+   v7, Products mega-menu: white panel (desktop) with balanced columns; black pill / black mobile menu
    ===================================================================== */
 .dd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,3vw,44px);align-items:start}
 .dd-stack{display:flex;flex-direction:column;gap:26px;min-width:0}
@@ -668,7 +669,7 @@ footer{background:#0b0b0b}
 .why-txt .num{color:var(--num)}
 
 /* =====================================================================
-   v8 — GOT-37 client revisions: About statement, Spaces & Applications, Glass guide,
+   v8, GOT-37 client revisions: About statement, Spaces & Applications, Glass guide,
    floating WhatsApp + Free Quote, quote pop-up, inquiry forms, contact sections, About page.
    Palette: black / white / greys only.
    ===================================================================== */
@@ -827,7 +828,7 @@ html.nav-locked .fab,html.modal-locked .fab{opacity:0;visibility:hidden}
 @media (max-width:600px){.ab-grid{grid-template-columns:1fr}.ab-cats a{grid-template-columns:36px 1fr 18px}.ab-cats em{display:none}}
 
 /* =====================================================================
-   v9 — tighter vertical rhythm, mobile top header + full-height menu, paired floating buttons
+   v9, tighter vertical rhythm, mobile top header + full-height menu, paired floating buttons
    ===================================================================== */
 
 /* 1. tighter vertical spacing (~25–35%) */
@@ -913,7 +914,7 @@ footer{padding-top:clamp(52px,5.6vw,76px)}
   .dd-soon{color:#8a8a8a;padding:6px 2px 10px 26px}
   .nav .has-dd.dd-open{border-bottom:1px solid rgba(17,16,16,.1)}
   .nav .has-dd.dd-open .dd-btn{border-bottom:0}
-  /* Inquire CTA pinned at the bottom of the menu */
+  /* Inquiry CTA pinned at the bottom of the menu */
   .nav.open .nav-cta{
     display:flex;position:fixed;left:20px;right:20px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:51;
     justify-content:center;min-height:54px;border-radius:999px;font-size:16px;background:#111010!important;color:#fff!important;margin:0;
@@ -922,3 +923,61 @@ footer{padding-top:clamp(52px,5.6vw,76px)}
   /* room for the fixed top header on inner pages (home hero stays full-bleed) */
   main:not(.home){padding-top:calc(60px + env(safe-area-inset-top,0px))}
 }
+
+
+/* ---------- final client revisions (Dec 2026) ---------- */
+/* triangle mark to the left of the ALVEERO wordmark (navbar + footer) */
+.nav .brand,.ft .wm{display:inline-flex;align-items:center;gap:9px}
+.nav .brand{width:auto}
+.nav .brand .brand-logo{width:118px;flex:none}
+.brand-tri{display:block;width:auto;flex:none;height:27px}
+.ft .wm{display:inline-flex;width:auto}
+.ft .wm .brand-logo{width:220px;flex:none}
+.ft .wm .brand-tri{height:50px}
+@media (max-width:680px){
+  .nav .brand .brand-logo{width:104px}
+  .brand-tri{height:24px}
+  .nav .brand{gap:8px}
+}
+/* contact icons before phone / address / email */
+.ci-line{display:inline-flex;align-items:center;gap:9px}
+.ci{width:17px;height:17px;flex:none;opacity:.75}
+.caddr .ci-line{margin-top:4px}
+footer .ci{opacity:.7}
+/* warm background on surfaces that were hard-coded white */
+.pcard{background:var(--card-bg)}
+.gx-card{background:var(--card-bg)}
+.f input,.f select,.f textarea{background:var(--field-bg)}
+.qm-box{background:var(--bg)}
+.qm-x{background:var(--card-bg)}
+.qm-x:hover{background:var(--soft)}
+@media (min-width:681px){ .nav .dd{background:var(--dd-bg)} }
+@media (max-width:680px){ .nav .links{background:var(--bg)} }
+/* single text buttons in Visit us */
+.ab-visit-act .btn .pill{padding:15px 28px}
+
+
+/* ---------- final revisions pass 2 (15 Dec 2026) ---------- */
+/* client logo lockup (bronze triangle + ALVEERO), replacing the old white wordmark crop */
+.brand-lockup{display:block;width:auto;height:34px;flex:none}
+.nav .brand{width:auto;gap:0}
+.ft .wm{display:block;width:auto}
+.ft .wm .brand-lockup{height:auto;width:min(320px,100%)}
+@media (max-width:680px){ .brand-lockup{height:30px} }
+/* home captions: the (01)/(02) number column was removed, so let the text use the full width */
+.mf-fig figcaption{display:block}
+/* diagrams: warm tint instead of grey/white */
+.gx-fig{background:var(--diagram-bg)}
+
+/* ---------- logo pass (Karma: use the white logo exactly as given) ---------- */
+.brand-lockup{display:block;width:auto;height:46px;flex:none}
+@media (min-width:681px){ .nav{padding-top:8px;padding-bottom:8px} }
+@media (max-width:680px){
+  .brand-lockup{height:36px}
+  .nav,.nav.open{height:calc(68px + env(safe-area-inset-top,0px))}
+  .nav .links{top:calc(68px + env(safe-area-inset-top,0px));height:calc(100dvh - 68px - env(safe-area-inset-top,0px))}
+  main:not(.home){padding-top:calc(68px + env(safe-area-inset-top,0px))}
+}
+.ft .wm .brand-lockup{height:auto;width:min(340px,100%)}
+.hero .wordmark.hero-logo{width:min(88vw,640px);filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
+.hero-lockup{display:block;width:100%;height:auto}

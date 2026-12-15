@@ -107,7 +107,7 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
       <div className={`nav-scrim${open ? " open" : ""}`} onClick={closeAll} aria-hidden="true" />
       <nav className={`nav${open ? " open" : ""}`} aria-label="Main">
         <Link className="brand" href="/" onClick={closeAll}>
-          <Image className="brand-logo" src="/img/alveero-mark.png" unoptimized alt="Alveero" width={126} height={21} priority />
+          <Image className="brand-lockup" src="/img/alveero-logo-white.png" alt="Alveero Architectural Aluminium Systems" width={1030} height={243} priority unoptimized />
         </Link>
         <div className="links" id="menu">
           <div className={`has-dd${dd ? " dd-open" : ""}`} ref={wrap} onMouseEnter={enter} onMouseLeave={leave} onBlur={onBlur}>
@@ -137,9 +137,7 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
                               </li>
                             ))}
                           </ul>
-                        ) : (
-                          <p className="dd-soon">Details to follow</p>
-                        )}
+                        ) : null}
                       </div>
                     ))}
                   </div>
@@ -153,7 +151,7 @@ export default function Nav({ groups }: { groups: MenuGroup[] }) {
           <Link href="/#why" onClick={closeAll}>Why Alveero</Link>
           <Link href="/contact/" aria-current={cur("/contact")} onClick={closeAll}>Contact</Link>
         </div>
-        <Link className="nav-cta" href="/contact/" onClick={closeAll}>Inquire</Link>
+        <Link className="nav-cta" href="/contact/" onClick={closeAll}>Inquiry</Link>
         <button className="burger" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu"
           onClick={() => { setOpen((o) => !o); setDd(false); }}>
           <i />

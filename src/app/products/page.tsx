@@ -7,10 +7,10 @@ import { ProductGrid } from "@/components/ProductCard";
 import { CATEGORIES, SITE } from "@/lib/content";
 import { PRODUCTS, inCategory } from "@/lib/products";
 
-const description = `All ${PRODUCTS.length} Alveero systems: sliding windows, partitions, sliding and folding systems and shower cubicles, each with specifications and key features. Railings and doors to follow.`;
+const description = `All ${PRODUCTS.length} Alveero systems: sliding windows, partitions, sliding and folding systems and shower cubicles, each with specifications and key features.`;
 export const metadata: Metadata = {
-  title: "Products — Alveero Aluminium Systems", description, alternates: { canonical: "/products/" },
-  openGraph: { type: "website", siteName: "Alveero", title: "Products — Alveero Aluminium Systems", description, url: "/products/" },
+  title: "Products | Alveero Aluminium Systems", description, alternates: { canonical: "/products/" },
+  openGraph: { type: "website", siteName: "Alveero", title: "Products | Alveero Aluminium Systems", description, url: "/products/" },
 };
 
 export default function ProductsPage() {
@@ -21,7 +21,7 @@ export default function ProductsPage() {
       <main id="main">
         <Crumbs items={[["Products", null]]} />
         <section className="wrap cat-head">
-          <div><div className="kicker">(All products)</div><h1 className="display">Products</h1></div>
+          <div><h1 className="display">Products</h1></div>
           <div>
             <p className="cat-intro">{PRODUCTS.length} systems across windows, partitions, sliding and folding doors and shower cubicles. Open any product for its tagline, specification table and key features.</p>
             <div className="legend">{CATEGORIES.map((c) => (<a className="chip" key={c.slug} href={`#${c.slug}`}>{c.name}</a>))}</div>
@@ -33,10 +33,10 @@ export default function ProductsPage() {
             return (
               <section className="psec" id={c.slug} key={c.slug}>
                 <div className="psec-h">
-                  <div><div className="kicker">(Collection {String(c.num).padStart(2, "0")})</div><h2 className="h2"><Link href={`/collections/${c.slug}/`}>{c.name}</Link></h2></div>
-                  <p className="muted">{c.line}</p>
+                  <div><h2 className="h2"><Link href={`/collections/${c.slug}/`}>{c.name}</Link></h2></div>
+                  {c.line && <p className="muted">{c.line}</p>}
                 </div>
-                {items.length ? <ProductGrid items={items} /> : <p className="muted">Details and imagery to follow. <Link className="ul" href={`/collections/${c.slug}/`}>View {c.name}</Link></p>}
+                {items.length ? <ProductGrid items={items} /> : <p className="muted"><Link className="ul" href={`/collections/${c.slug}/`}>View {c.name}</Link></p>}
               </section>
             );
           })}

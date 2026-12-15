@@ -21,7 +21,7 @@ function meta(slug: string) {
   if (!p) return null;
   const cat = CAT[p.category];
   const code = p.code ? ` (${p.code})` : "";
-  const title = `${p.name}${code} — ${cat.name} | Alveero`;
+  const title = `${p.name}${code} | ${cat.name} | Alveero`;
   let desc = `${p.name}${code}: ${p.tagline} ${p.description}`;
   if (desc.length > 300) desc = desc.slice(0, 297).replace(/\s+\S*$/, "") + "…";
   return { p, cat, title, desc, code };
@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const n = PRODUCTS.length;
   const k = PRODUCTS.indexOf(p);
   const prv = PRODUCTS[(k - 1 + n) % n], nxt = PRODUCTS[(k + 1) % n];
-  const inquire = `/contact/?product=${cat.slug}#quote`;
+  const inquiryHref = `/contact/?product=${cat.slug}#quote`;
   return (
     <>
       <JsonLd data={{
@@ -64,7 +64,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <Crumbs items={[["Products", "/products/"], [cat.name, `/collections/${cat.slug}/`], [p.name, null]]} />
         <section className="wrap pp-head">
           <div>
-            <div className="kicker">(Product {String(k + 1).padStart(2, "0")} / {String(n).padStart(2, "0")})</div>
             <h1 className="display pp-name">{p.name}</h1>
             <p className="pp-tag">{p.tagline}</p>
           </div>
@@ -75,14 +74,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </section>
         <section className="wrap">
           <figure className="pp-fig">
-            <Media cands={p.images.main} alt={`${p.name} — ${p.caption}`} cls="pp-media" tone="stone" frame="grid" label={`${p.name} · main image`} fit="contain" eager sizes="100vw" />
+            <Media cands={p.images.main} alt={`${p.name}: ${p.caption}`} cls="pp-media" tone="stone" frame="grid" label={`${p.name} · main image`} fit="contain" eager unoptimized sizes="(max-width: 820px) 100vw, 92vw" />
             <figcaption>{p.caption}</figcaption>
           </figure>
           <div className="glance">{highlights(p).map(([a, b]) => (<div key={a}><b>{b}</b><span>{a}</span></div>))}</div>
         </section>
         <section className="wrap pp-body">
           <div className="pp-copy">
-            <div className="kicker">(Overview)</div>
             <p className="pp-desc">{p.description}</p>
             <h2 className="h3">Key features</h2>
             <ul className="feat">{p.features.map((f) => (<li key={f}>{f}</li>))}</ul>
@@ -94,25 +92,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <thead><tr><th scope="col">Specification</th><th scope="col">Value</th></tr></thead>
               <tbody>{p.spec.map(([a, b]) => (<tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>))}</tbody>
             </table>
-            <p className="note">Finishes, colours and custom sizes: send us an inquiry — we will confirm what is available for this system.</p>
+            <p className="note">Finishes, colours and custom sizes: send us an inquiry and we will confirm what is available for this system.</p>
           </div>
         </section>
         <section className="wrap pp-profile">
-          <div className="kicker">(System detail)</div>
-          <Media cands={p.images.profile} alt={`${p.name} system detail`} cls="prof-media" tone="stone" frame="none" label={`${p.name} · system detail`} fit="contain" sizes="100vw" />
+          <Media cands={p.images.profile} alt={`${p.name} system detail`} cls="prof-media" tone="stone" frame="none" label={`${p.name} · system detail`} fit="contain" unoptimized sizes="(max-width: 820px) 100vw, 92vw" />
         </section>
-        <section className="wrap pp-inq" id="inquire" aria-labelledby="pp-inq-h">
+        <section className="wrap pp-inq" id="inquiry" aria-labelledby="pp-inq-h">
           <div className="csec-side">
-            <div className="kicker">(Inquiry)</div>
             <h2 className="h2" id="pp-inq-h">Interested in {p.name}?</h2>
-            <p className="muted">Tell us about your opening — sizes, quantity and city. Our team will get back to you with details and pricing.</p>
-            <Link className="ul" href={inquire}>More ways to contact us</Link>
+            <p className="muted">Tell us about your opening: sizes, quantity and city. Our team will get back to you with details and pricing.</p>
+            <Link className="ul" href={inquiryHref}>More ways to contact us</Link>
           </div>
           <div className="csec-form"><InquiryForm variant="product" defaultProduct={cat.slug} productName={`${p.name}${p.code ? ` (${p.code})` : ""}`} /></div>
         </section>
         <section className="sec wrap related">
           <div className="sec-head">
-            <div><div className="kicker">(Related products)</div><h2 className="h2">You may also<br />like.</h2></div>
+            <div><h2 className="h2">You may also<br />like.</h2></div>
             <Link className="btn" href={`/collections/${cat.slug}/`}><span className="pill">All {cat.name}</span><span className="circ"><Arrow /></span></Link>
           </div>
           <ProductGrid items={related(p)} />

@@ -5,7 +5,7 @@ type Glass = {
   name: string;
   short: string;
   summary: string;
-  meters: [string, number][]; // Safety, Acoustic, Thermal, Light — 1 to 4, general glass properties
+  meters: [string, number][]; // Safety, Acoustic, Thermal, Light, 1 to 4, general glass properties
   best: string[];
   offered: string;
 };
@@ -19,7 +19,7 @@ const GLASS: Glass[] = [
     offered: "Sliding window series",
   },
   {
-    key: "dgu", name: "DGU — Double Glazed Unit", short: "Two panes + sealed air gap",
+    key: "dgu", name: "DGU: Double Glazed Unit", short: "Two panes + sealed air gap",
     summary: "Two panes of glass with a sealed gap between them. The gap slows heat and sound, so rooms stay cooler and quieter.",
     meters: [["Safety", 2], ["Acoustic", 3], ["Thermal", 4], ["Natural light", 3]],
     best: ["Bedrooms", "Street-facing rooms", "Air-conditioned spaces", "Offices"],
@@ -27,14 +27,14 @@ const GLASS: Glass[] = [
   },
   {
     key: "laminated", name: "Laminated Glass", short: "Two layers bonded with PVB",
-    summary: "Two layers of glass bonded with a clear interlayer. If cracked, the pieces stay stuck to the layer — the pane holds in place.",
+    summary: "Two layers of glass bonded with a clear interlayer. If cracked, the pieces stay stuck to the layer, so the pane holds in place.",
     meters: [["Safety", 4], ["Acoustic", 3], ["Thermal", 2], ["Natural light", 3]],
     best: ["Partitions", "Shower cubicles", "Tall openings", "Homes with children"],
     offered: "Windows, partitions, sliding & shower systems (e.g. 8.52, 10.52, 12.52 mm)",
   },
   {
     key: "clear", name: "Clear Float Glass", short: "Crystal-clear single pane",
-    summary: "Plain, flat, highly transparent glass for the clearest possible view — simple and light, where extra strength or insulation is not needed.",
+    summary: "Plain, flat, highly transparent glass for the clearest possible view. It is simple and light, where extra strength or insulation is not needed.",
     meters: [["Safety", 1], ["Acoustic", 1], ["Thermal", 1], ["Natural light", 4]],
     best: ["Internal partitions", "Cabins", "Display areas", "Low-traffic spaces"],
     offered: "Partition, sliding, folding & shower systems",
@@ -102,11 +102,10 @@ export default function GlassGuide() {
       <div className="gx-foot rv">
         <div>
           <h3 className="h3">Then choose the finish.</h3>
-          <p className="muted">Frame finishes and colours depend on the system you pick. Tell us your space and we will suggest the right glass and the finishes available for it — glass thickness for every system is listed on its product page.</p>
+          <p className="muted">Frame finishes and colours depend on the system you pick. Tell us your space and we will suggest the right glass and the finishes available for it. Glass thickness for every system is listed on its product page.</p>
         </div>
         <QuoteButton label="Help me choose" />
       </div>
-      <p className="gx-note">Ratings compare the glass types with each other in general terms. Final glass selection depends on opening size, system and site conditions.</p>
     </>
   );
 }

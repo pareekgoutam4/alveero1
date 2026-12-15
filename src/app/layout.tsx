@@ -9,7 +9,7 @@ import { inCategory } from "@/lib/products";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: "Alveero — Architectural Aluminium Windows, Partitions & Shower Systems",
+  title: "Alveero | Architectural Aluminium Windows, Partitions & Shower Systems",
   description: "Alveero makes architectural aluminium systems: sliding windows, glass partitions, sliding and folding doors, shower cubicles, railings and doors. Framing the way you feel.",
   openGraph: { type: "website", siteName: "Alveero" },
   twitter: { card: "summary" },

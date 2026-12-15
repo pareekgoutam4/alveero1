@@ -15,6 +15,8 @@ type Props = {
   eager?: boolean;
   /** responsive sizes hint for next/image (which width to download) */
   sizes?: string;
+  /** serve the source file as-is (already-optimised WebP), skipping on-demand optimisation */
+  unoptimized?: boolean;
   style?: React.CSSProperties;
 };
 
@@ -24,7 +26,7 @@ const DEFAULT_SIZES = {
 };
 
 /** The one image / placeholder component. Reads files from /public and serves them through next/image (resized, AVIF/WebP, lazy). */
-export default function Media({ cands, alt, cls = "", tone, frame, fit = "natural", eager = false, sizes, style }: Props) {
+export default function Media({ cands, alt, cls = "", tone, frame, fit = "natural", eager = false, sizes, unoptimized = false, style }: Props) {
   const f = findImage(cands);
   const data = { "data-tone": tone || undefined, "data-frame": frame || undefined };
   if (f) {
@@ -33,15 +35,15 @@ export default function Media({ cands, alt, cls = "", tone, frame, fit = "natura
     return (
       <div className={`media has-img ${fit === "contain" ? "fit-contain " : ""}${cls}`} {...data} style={style}>
         {fit === "contain" || !f.width || !f.height ? (
-          <Image src={f.src} alt={alt} fill sizes={sz} {...loading} />
+          <Image src={f.src} alt={alt} fill sizes={sz} unoptimized={unoptimized} {...loading} />
         ) : (
-          <Image src={f.src} alt={alt} width={f.width} height={f.height} sizes={sz} {...loading} />
+          <Image src={f.src} alt={alt} width={f.width} height={f.height} sizes={sz} unoptimized={unoptimized} {...loading} />
         )}
       </div>
     );
   }
   return (
-    <div className={`media ph ${cls}`} {...data} role="img" aria-label={`${alt} — image to be supplied`} style={style}>
+    <div className={`media ph ${cls}`} {...data} role="img" aria-label={`${alt}, image to be supplied`} style={style}>
       <span className="slot">Put image here</span>
     </div>
   );

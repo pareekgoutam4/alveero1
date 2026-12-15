@@ -1,5 +1,5 @@
 /**
- * Alveero Website Leads — Google Apps Script
+ * Alveero Website Leads, Google Apps Script
  * Paste this whole file into the Google Sheet "Alveero Website Leads" → Extensions → Apps Script,
  * then Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).
  * Copy the Web app URL into GOOGLE_SHEETS_WEBHOOK_URL (.env.local and Vercel env vars).
@@ -14,7 +14,7 @@
 var TEAM_EMAIL = "alveero.official@gmail.com";
 var WHATSAPP_URL = "https://wa.me/918732979515";
 var PHONE = "+91 87329 79515";
-var SHOWROOM = "227 SK Industrial Society 2, Saga Furniture Lane, near Sosyo Circle, U M Road, Surat, Gujarat 395 017";
+var SERVICE_AREA = "Serving clients across India";
 
 var HEADERS = [
   "Timestamp (IST)", "Form Type", "Name", "Phone", "Email", "Interested Product", "Customer Type", "City",
@@ -76,7 +76,7 @@ function rows_(lead) {
 }
 
 function notifyTeam_(lead) {
-  var subject = "New " + (lead.formType || "inquiry") + " — " + lead.name + (lead.city ? ", " + lead.city : "") + " [" + (lead.ref || "") + "]";
+  var subject = "New " + (lead.formType || "inquiry") + ": " + lead.name + (lead.city ? ", " + lead.city : "") + " [" + (lead.ref || "") + "]";
   var digits = String(lead.phone || "").replace(/\D/g, "");
   if (digits.length === 10) digits = "91" + digits;
   var html = wrap_(
@@ -93,18 +93,18 @@ function notifyTeam_(lead) {
 
 function confirmCustomer_(lead) {
   var first = String(lead.name).split(" ")[0];
-  var visit = lead.formType === "Showroom Visit";
+  var visit = lead.formType === "Experience Center Visit";
   var html = wrap_(
     '<h2 style="margin:0 0 14px;font-weight:500;font-size:22px">Thank you, ' + esc_(first) + ".</h2>" +
     '<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#333">We have received your ' + esc_((lead.formType || "inquiry").toLowerCase()) +
-    " request. Our team will call or WhatsApp you shortly" + (visit ? " to confirm your showroom visit" : "") + ".</p>" +
+    " request. Our team will call or WhatsApp you shortly" + (visit ? " to confirm your Experience Center visit" : "") + ".</p>" +
     '<table style="border-collapse:collapse;margin:8px 0 18px">' +
     rowIf_("Reference", lead.ref) + rowIf_("Interested in", lead.product) + rowIf_("City", lead.city) +
     rowIf_("Preferred visit", lead.preferredDate ? lead.preferredDate + (lead.preferredTime ? " · " + lead.preferredTime : "") : "") + "</table>" +
     '<p style="margin:0 0 18px;font-size:14px;color:#333">Need it urgently? <a href="' + WHATSAPP_URL + '" style="color:#111010">WhatsApp us</a> or call ' + PHONE + ".</p>" +
-    '<p style="margin:0;font-size:13px;color:#6b6b6b">Showroom: ' + esc_(SHOWROOM) + "</p>"
+    '<p style="margin:0;font-size:13px;color:#6b6b6b">Experience Center: ' + esc_(SERVICE_AREA) + "</p>"
   );
-  MailApp.sendEmail(lead.email, "We've received your request — Alveero" + (lead.ref ? " [" + lead.ref + "]" : ""),
+  MailApp.sendEmail(lead.email, "We've received your request | Alveero" + (lead.ref ? " [" + lead.ref + "]" : ""),
     "Thank you, " + first + ". We have received your request" + (lead.ref ? " (reference " + lead.ref + ")" : "") +
     ". Our team will get back to you shortly. WhatsApp: " + WHATSAPP_URL + " · Phone: " + PHONE,
     { htmlBody: html, name: "Alveero", replyTo: TEAM_EMAIL });
@@ -116,7 +116,7 @@ function rowIf_(k, v) {
 function wrap_(inner) {
   return '<div style="background:#f4f4f4;padding:28px 12px;font-family:Helvetica,Arial,sans-serif"><div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:14px;padding:28px">' +
     '<div style="letter-spacing:.28em;font-size:12px;font-weight:600;color:#111010;margin-bottom:22px">ALVEERO</div>' + inner +
-    '<p style="margin:26px 0 0;padding-top:16px;border-top:1px solid #ececec;font-size:12px;color:#8a8a8a">Alveero · Architectural aluminium systems · Surat</p></div></div>';
+    '<p style="margin:26px 0 0;padding-top:16px;border-top:1px solid #ececec;font-size:12px;color:#8a8a8a">Alveero · Architectural aluminium systems · Serving clients across India</p></div></div>';
 }
 function plain_(lead) {
   return HEADERS.map(function (h, i) { return lead[KEYS[i]] ? h + ": " + lead[KEYS[i]] : ""; }).filter(String).join("\n");
