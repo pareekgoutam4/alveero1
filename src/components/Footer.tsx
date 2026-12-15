@@ -36,7 +36,7 @@ export default function Footer() {
               <li><a className="ci-line" href={CONTACT.phoneHref}><PhoneIcon />{CONTACT.phoneDisplay}</a></li>
               <li><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               <li><a className="ci-line" href={`mailto:${CONTACT.email}`}><MailIcon />{CONTACT.email}</a></li>
-              <li className="ci-line"><PinIcon /><span>{CONTACT.serviceArea}</span></li>
+              <li className="ci-line" style={{ alignItems: "flex-start" }}><PinIcon /><span>{CONTACT.address}</span></li>
               <li><Link href="/contact/">Inquiry &amp; free quote</Link></li>
             </ul>
           </div>

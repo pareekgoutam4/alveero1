@@ -6,7 +6,7 @@ export const CONTACT = {
   phoneHref: "tel:+918732979515",
   whatsappNumber: "918732979515",
   email: "alveero.official@gmail.com",
-  // Pan-India wording per client request. The old street address is kept in the backup only.
+  address: "227 SK Industrial Society 2, Saga Furniture Lane, near Sosyo Circle, U M Road, Surat, Gujarat 395 017",
   experienceCenterName: "Alveero Experience Center",
   serviceArea: "Serving clients across India",
   serviceAreaShort: "Pan-India",

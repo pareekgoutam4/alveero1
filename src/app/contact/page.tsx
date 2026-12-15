@@ -46,7 +46,7 @@ export default function ContactPage() {
           <p className="muted">See the systems, glass and finishes in person. Book a slot and we will confirm your visit.</p>
           <address className="caddr">
             <span className="cl">{CONTACT.experienceCenterName}</span>
-            <span className="ci-line"><PinIcon />{CONTACT.serviceArea}</span>
+            <span className="ci-line" style={{ alignItems: "flex-start" }}><PinIcon /><span>{CONTACT.address}</span></span>
             <span className="ci-line"><PhoneIcon /><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></span>
             <span className="ci-line"><MailIcon /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></span>
           </address>
